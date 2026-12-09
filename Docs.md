@@ -54,9 +54,6 @@ CADKit löst konkrete Planungs- und Rechenaufgaben **außerhalb** des eigentlich
 
 ## 5\. Betreiber- und Kontaktangaben (aus dem Lebenslauf)
 
-* **Verantwortlich:** Noel Binder  
-* **Anschrift:** Nordwall 13, 59269 Beckum  
-* **Support-E-Mail:** `support-ck@ik.me`  
+* **Verantwortlich:** Noel Binder   
 * **Weitere Kontaktadresse:** `nbi@ik.me`  
 * **Telefon:** `01590 6716841`  
-* **Portfolio / Website:** `bn6qmdckirx.infomaniak.site`
