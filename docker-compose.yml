@@ -1,0 +1,28 @@
+services:
+  cadkit:
+    build: .
+    container_name: cadkit-app
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - APP_URL=https://cadkit.v6.navy
+      - GEMINI_API_KEY=
+
+  caddy:
+    image: caddy:alpine
+    container_name: cadkit-caddy
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+      - "8443:443"
+      - "8443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - cadkit
+
+volumes:
+  caddy_data:
+  caddy_config:
