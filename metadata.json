@@ -1,0 +1,6 @@
+{
+  "name": "KitCAD",
+  "description": "Unabhängige, kostenlose und werbefreie Planungs- und Rechen-Tools für Rescue Operator — Realbau-GIS, 90-%-Polygon-Check, Insolvenz- und Schlauchrechner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

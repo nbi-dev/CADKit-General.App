@@ -1,0 +1,247 @@
+[
+  {
+    "id": "article-methodology",
+    "title": "Methodik & Disclaimer (nicht-öffentliche Kennungen)",
+    "sectionId": "methodology",
+    "category": "Grundlagen",
+    "summary": "Erklärt, warum nicht alle taktischen oder polizeilichen Kennungen öffentlich sind und wie CADKit Quellen prüft.",
+    "keywords": [
+      "nicht öffentlich",
+      "polizei",
+      "geheim",
+      "vs-nfd",
+      "disclaimer",
+      "quellen",
+      "methodik",
+      "datenschutz",
+      "vertraulich",
+      "kennungen"
+    ],
+    "sampleQuestions": [
+      "Welche Daten sind nicht öffentlich?",
+      "Warum fehlen interne Polizeikennungen?",
+      "Woher stammen die Daten im CADKit Wiki?"
+    ],
+    "contentSnippet": "CADKit dokumentiert ausschließlich öffentlich zugängliche, verifizierbare Quellen. Interne Dienstvorschriften, VS-eingestufte Unterlagen oder nicht-öffentliche Polizeikennungen werden nicht veröffentlicht."
+  },
+  {
+    "id": "assistant-callsign-guide",
+    "title": "Rufnamen- & Einheiten-Guide (Interaktiver Assistent)",
+    "sectionId": "callsign-guide",
+    "category": "Assistent",
+    "summary": "Schritt-für-Schritt-Generator für Demo-Funkrufnamen nach Organisation, Bundesland (z. B. NRW, Bayern, Berlin) und Wache.",
+    "keywords": [
+      "funkrufnamen",
+      "rufname",
+      "nrw",
+      "bayern",
+      "niedersachsen",
+      "baden-württemberg",
+      "hessen",
+      "berlin",
+      "florian",
+      "rotkreuz",
+      "rettung",
+      "generator",
+      "schema",
+      "bundesland"
+    ],
+    "sampleQuestions": [
+      "Funkrufnamen in NRW",
+      "Wie baue ich einen Funkrufnamen zusammen?",
+      "Was ist die Formel für Funkrufnamen in Bayern?"
+    ],
+    "contentSnippet": "Im 4-Schritte-Assistenten wählst du Organisationen (Feuerwehr, Rettungsdienst, Polizei), Bundesland (z. B. NRW: Florian [Ort] [Wache]-[Typ]-[Nr]), Wache und Fahrzeugnummer mit Live-Vorschau und 1-Klick-Kopie."
+  },
+  {
+    "id": "vehicle-fw-hlf20",
+    "title": "HLF 20 — Hilfeleistungslöschgruppenfahrzeug (Demo)",
+    "sectionId": "vehicles-fw",
+    "category": "Feuerwehr",
+    "summary": "Demo-Erstangriffsfahrzeug für Brand & THL · Kaufpreis 280.000 € · Unterhalt 1.450 €/Tag · 2 Modulslots.",
+    "keywords": [
+      "hlf",
+      "hlf 20",
+      "feuerwehr",
+      "löschfahrzeug",
+      "kosten",
+      "kaufpreis",
+      "unterhalt",
+      "modulslots",
+      "thl",
+      "brand",
+      "rettungssatz",
+      "schaum"
+    ],
+    "sampleQuestions": [
+      "Was kostet ein HLF?",
+      "Wie hoch ist der Unterhalt eines HLF 20?",
+      "Wie viele Modulslots hat das HLF?"
+    ],
+    "contentSnippet": "Demo-Wert HLF 20: Kaufpreis 280.000 €, Tagesunterhalt 1.450 €, Besatzung 1/8 (9), 2 Modulslots (z. B. Hydraulischer Rettungssatz, Druckluftschaum oder Erstmess-Koffer)."
+  },
+  {
+    "id": "vehicle-fw-dlk23",
+    "title": "DLK 23/12 — Drehleiter mit Korb (Demo)",
+    "sectionId": "vehicles-fw",
+    "category": "Feuerwehr",
+    "summary": "Demo-Hubrettungsfahrzeug · Kaufpreis 490.000 € · Unterhalt 2.100 €/Tag · Besatzung 1/2 · 1 Modulslot.",
+    "keywords": [
+      "dlk",
+      "drehleiter",
+      "hubrettung",
+      "feuerwehr",
+      "wenderohr",
+      "schwerlasttrage",
+      "kosten",
+      "kaufpreis"
+    ],
+    "sampleQuestions": [
+      "Was kostet eine Drehleiter DLK?",
+      "Welche Module passen auf die DLK 23/12?"
+    ],
+    "contentSnippet": "Demo-Wert DLK 23/12: Kaufpreis 490.000 €, Tagesunterhalt 2.100 €, Besatzung 1/2 (3), 1 Modulslot (Wenderohr oder Schwerlast-Krankentragenhalterung im gegenseitigen Konflikt)."
+  },
+  {
+    "id": "vehicle-fw-gwg",
+    "title": "GW-G — Gerätewagen Gefahrgut (Demo)",
+    "sectionId": "vehicles-fw",
+    "category": "Feuerwehr",
+    "summary": "Demo-Gefahrgutfahrzeug · Kaufpreis 360.000 € · 2 Modulslots · Dekon-P Konflikt mit CSA/Mess-Kit.",
+    "keywords": [
+      "gw-g",
+      "gefahrgut",
+      "cbrn",
+      "dekon-p",
+      "csa",
+      "mess-kit",
+      "konflikt",
+      "modulslots",
+      "feuerwehr"
+    ],
+    "sampleQuestions": [
+      "Welche Modulkonflikte hat der GW-G?",
+      "Wie viele Slots braucht Dekon-P?"
+    ],
+    "contentSnippet": "Demo-Wert GW-G: Kaufpreis 360.000 €, Unterhalt 1.850 €/Tag, 2 Modulslots. Das Modul Dekon-P belegt beide Slots und steht daher im Konflikt mit CSA-Satz und Mess-Kit."
+  },
+  {
+    "id": "vehicle-rd-rtw",
+    "title": "RTW — Rettungswagen (Demo)",
+    "sectionId": "vehicles-rd",
+    "category": "Rettungsdienst",
+    "summary": "Demo-Rettungswagen für die Notfallrettung · Kaufpreis 195.000 € · Unterhalt 1.200 €/Tag · 2 Modulslots.",
+    "keywords": [
+      "rtw",
+      "rettungswagen",
+      "rettungsdienst",
+      "notfallrettung",
+      "reanimationshilfe",
+      "infektionsschutz",
+      "kosten"
+    ],
+    "sampleQuestions": [
+      "Was kostet ein RTW?",
+      "Welche Ausstattung hat der Rettungswagen?"
+    ],
+    "contentSnippet": "Demo-Wert RTW: Kaufpreis 195.000 €, Tagesunterhalt 1.200 €, Besatzung 2 (NFS/RS), 2 Modulslots (Mechanische Reanimationshilfe, Infektionsschutz-Ausstattung)."
+  },
+  {
+    "id": "vehicle-rd-nef-ktw",
+    "title": "NEF & KTW — Notarzteinsatzfahrzeug und Krankentransport (Demo)",
+    "sectionId": "vehicles-rd",
+    "category": "Rettungsdienst",
+    "summary": "Demo-Übersicht für NEF (135.000 €, 1 Slot) und KTW (110.000 €, 1 Slot) im Rettungsdienst.",
+    "keywords": [
+      "nef",
+      "ktw",
+      "notarzt",
+      "krankentransport",
+      "rendezvous",
+      "manv",
+      "rettungsdienst"
+    ],
+    "sampleQuestions": [
+      "Was ist der Unterschied zwischen NEF und KTW?",
+      "Was kostet ein NEF?"
+    ],
+    "contentSnippet": "Demo-Werte Rettungsdienst: NEF für das Rendezvous-System (135.000 €, 980 €/Tag, 1 Slot) und KTW zur Entlastung bei qualifizierten Krankentransporten (110.000 €, 690 €/Tag)."
+  },
+  {
+    "id": "vehicle-pol-fustw",
+    "title": "FuStW & DHfKw — Polizei-Fahrzeugkategorien (Demo)",
+    "sectionId": "vehicles-pol",
+    "category": "Polizei",
+    "summary": "Demo-Kategorien für Funkstreifenwagen (85.000 €) und Diensthundeführer-Kraftwagen (115.000 €).",
+    "keywords": [
+      "polizei",
+      "fustw",
+      "streifenwagen",
+      "dhfkw",
+      "diensthund",
+      "verkehrsunfall",
+      "streifendienst"
+    ],
+    "sampleQuestions": [
+      "Was kostet ein Funkstreifenwagen?",
+      "Welche Demo-Fahrzeuge gibt es bei der Polizei?"
+    ],
+    "contentSnippet": "Demo-Werte Polizei: Funkstreifenwagen (85.000 €, 740 €/Tag, 2 Beamte, 1 Slot) sowie Diensthundeführer-Kraftwagen (115.000 €, 890 €/Tag, Suchtrupp-GPS-Kit)."
+  },
+  {
+    "id": "knowledge-fms-status",
+    "title": "Funkstatus (FMS 0 bis 9)",
+    "sectionId": "fms-status",
+    "category": "Leitstellen-Wissen",
+    "summary": "Vollständige Übersicht aller FMS-Statuscodes von Status 0 (Notruf) über Status 2 (auf Wache) bis Status 9.",
+    "keywords": [
+      "fms",
+      "status",
+      "status 0",
+      "status 1",
+      "status 2",
+      "status 3",
+      "status 4",
+      "status 5",
+      "status 6",
+      "status 7",
+      "status 8",
+      "status 9",
+      "funkstatus",
+      "sprechwunsch",
+      "einsatzbereit",
+      "wache"
+    ],
+    "sampleQuestions": [
+      "Wie funktioniert Status 2?",
+      "Was bedeutet FMS Status 5?",
+      "Unterschied zwischen Status 1 und Status 2"
+    ],
+    "contentSnippet": "FMS Status 2 bedeutet ‚Einsatzbereit auf Wache‘ (Standardzustand am Standort). Status 1 ist ‚Einsatzbereit über Funk‘, Status 3 ‚Anfahrt‘, Status 4 ‚Am Einsatzort‘, Status 5 ‚Sprechwunsch‘ und Status 6 ‚Nicht einsatzbereit‘."
+  },
+  {
+    "id": "knowledge-emergency-call",
+    "title": "Notrufabfrage & Gesprächsleitfaden (Vorschau)",
+    "sectionId": "emergency-call",
+    "category": "Leitstellen-Wissen",
+    "summary": "Strukturierte 5-W-Notrufabfrage und Vorschau-Konzept auf das kommende CADKit-Gesprächsleitfaden-Minitool.",
+    "keywords": [
+      "notruf",
+      "112",
+      "110",
+      "abfrage",
+      "gesprächsleitfaden",
+      "5w",
+      "wo",
+      "was",
+      "wie viele",
+      "leitstelle",
+      "disposition"
+    ],
+    "sampleQuestions": [
+      "Wie läuft eine strukturierte Notrufabfrage ab?",
+      "Was sind die 5 W-Fragen beim Notruf?"
+    ],
+    "contentSnippet": "Die strukturierte Notrufabfrage sichert zuerst den genauen Einsatzort (Wo?), klärt Meldebild (Was?), Betroffenenzahl (Wie viele?), akute Gefahren (Welche Art?) und hält Rückfragen offen (Warten!)."
+  }
+]

@@ -1,0 +1,346 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* ============================================================================
+ * CADKit Design Tokens — Zentrale Steuerung für Dark Mode & Light Mode
+ * Nachjustierung für Farben, Glass-Transparenzen, Blur & Radien an dieser Stelle.
+ * ============================================================================ */
+
+:root,
+[data-theme="dark"] {
+  /* --- Flächen & Canvas (Dark Mode Standard, Leitstellen-Schwarz) --- */
+  --kc-bg-canvas: #090b0e;
+  --kc-bg-elevated: #0e1117;
+  --kc-surface-glass: rgba(17, 20, 27, 0.85);
+  --kc-surface-glass-strong: rgba(20, 23, 31, 0.9);
+  --kc-surface-pill-nav: rgba(20, 23, 31, 0.86);
+  --kc-surface-tile: #171b24;
+  --kc-surface-tile-hover: #1c212d;
+  --kc-surface-input: #12161f;
+  --kc-surface-segmented: #11151d;
+  --kc-surface-muted: rgba(255, 255, 255, 0.04);
+
+  /* --- Rahmen (Hairline Borders) --- */
+  --kc-border-subtle: rgba(255, 255, 255, 0.06);
+  --kc-border-panel: rgba(255, 255, 255, 0.08);
+  --kc-border-strong: rgba(255, 255, 255, 0.12);
+  --kc-border-focus: rgba(37, 99, 235, 0.65);
+
+  /* --- Typografie & Kontrast --- */
+  --kc-text-primary: #f8fafc;
+  --kc-text-secondary: #9aa4b2;
+  --kc-text-muted: #6b7485;
+  --kc-text-inverse: #0b0d12;
+
+  /* --- Aktive Tabs, Buttons & Filter (Apple-UI / Rescue Operator Harmonie) --- */
+  --kc-tab-active-bg: #ffffff;
+  --kc-tab-active-text: #0b0d12;
+  --kc-nav-active-bg: rgba(255, 255, 255, 0.11);
+  --kc-nav-active-text: #ffffff;
+  --kc-btn-primary-bg: #ffffff;
+  --kc-btn-primary-hover: #e8ecf2;
+  --kc-btn-primary-text: #0b0d12;
+  --kc-btn-secondary-bg: rgba(20, 24, 33, 0.85);
+  --kc-btn-secondary-hover: rgba(30, 36, 49, 0.92);
+  --kc-btn-secondary-text: #f1f5f9;
+  --kc-accent-blue: #2563eb;
+  --kc-accent-blue-hover: #1d4ed8;
+  --kc-accent-blue-soft: rgba(37, 99, 235, 0.14);
+  --kc-accent-blue-border: rgba(59, 130, 246, 0.28);
+
+  /* --- Semantische Statusfarben (nur für echte Mess- & Rechenwerte) --- */
+  --kc-status-ok: #22c55e;
+  --kc-status-ok-bg: rgba(34, 197, 94, 0.12);
+  --kc-status-ok-border: rgba(34, 197, 94, 0.28);
+
+  --kc-status-warn: #f59e0b;
+  --kc-status-warn-bg: rgba(245, 158, 11, 0.12);
+  --kc-status-warn-border: rgba(245, 158, 11, 0.28);
+
+  --kc-status-danger: #ef4444;
+  --kc-status-danger-bg: rgba(239, 68, 68, 0.12);
+  --kc-status-danger-border: rgba(239, 68, 68, 0.28);
+
+  --kc-status-info: #7c3aed;
+  --kc-status-info-bg: rgba(124, 58, 237, 0.12);
+  --kc-status-info-border: rgba(124, 58, 237, 0.28);
+
+  /* --- Bento Card Ambient Verläufe (sehr subtil, kein Neon-Glow) --- */
+  --kc-ambient-map: linear-gradient(180deg, rgba(37, 99, 235, 0.18) 0%, rgba(17, 25, 42, 0.08) 46%, rgba(17, 20, 27, 0) 100%);
+  --kc-ambient-calc: linear-gradient(180deg, rgba(99, 102, 241, 0.15) 0%, rgba(24, 24, 42, 0.08) 46%, rgba(17, 20, 27, 0) 100%);
+
+  /* --- Vektor-Straßenkarte (Hero-Hintergrund) --- */
+  --kc-map-road-major: rgba(148, 163, 184, 0.19);
+  --kc-map-road-minor: rgba(100, 116, 139, 0.11);
+  --kc-map-road-highway: rgba(203, 213, 225, 0.22);
+  --kc-map-block: rgba(255, 255, 255, 0.025);
+  --kc-map-label: rgba(148, 163, 184, 0.28);
+
+  /* --- Effekte, Schatten & Radien --- */
+  --kc-blur-panel: 14px;
+  --kc-blur-nav: 16px;
+  --kc-radius-panel: 16px;
+  --kc-radius-tile: 12px;
+  --kc-radius-control: 10px;
+  --kc-radius-pill: 9999px;
+  --kc-shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --kc-shadow-nav: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+  /* --- Flächen & Canvas (RescueOS Apple Light Look) --- */
+  --kc-bg-canvas: #f4f5f7;
+  --kc-bg-elevated: #ffffff;
+  --kc-surface-glass: rgba(255, 255, 255, 0.92);
+  --kc-surface-glass-strong: rgba(255, 255, 255, 0.96);
+  --kc-surface-pill-nav: rgba(255, 255, 255, 0.92);
+  --kc-surface-tile: #f8f9fb;
+  --kc-surface-tile-hover: #f1f3f6;
+  --kc-surface-input: #ffffff;
+  --kc-surface-segmented: #f3f4f6;
+  --kc-surface-muted: rgba(15, 23, 42, 0.04);
+
+  /* --- Rahmen (Hairline Borders) --- */
+  --kc-border-subtle: #eceef2;
+  --kc-border-panel: #e5e7eb;
+  --kc-border-strong: #d1d5db;
+  --kc-border-focus: rgba(37, 99, 235, 0.55);
+
+  /* --- Typografie & Kontrast --- */
+  --kc-text-primary: #0f172a;
+  --kc-text-secondary: #475569;
+  --kc-text-muted: #64748b;
+  --kc-text-inverse: #ffffff;
+
+  /* --- Aktive Tabs, Buttons & Filter --- */
+  --kc-tab-active-bg: #ffffff;
+  --kc-tab-active-text: #0f172a;
+  --kc-nav-active-bg: #0f172a;
+  --kc-nav-active-text: #ffffff;
+  --kc-btn-primary-bg: #0f172a;
+  --kc-btn-primary-hover: #1e293b;
+  --kc-btn-primary-text: #ffffff;
+  --kc-btn-secondary-bg: #ffffff;
+  --kc-btn-secondary-hover: #f8fafc;
+  --kc-btn-secondary-text: #0f172a;
+  --kc-accent-blue: #2563eb;
+  --kc-accent-blue-hover: #1d4ed8;
+  --kc-accent-blue-soft: rgba(37, 99, 235, 0.1);
+  --kc-accent-blue-border: rgba(37, 99, 235, 0.24);
+
+  /* --- Semantische Statusfarben (hoher Kontrast auf Hell) --- */
+  --kc-status-ok: #15803d;
+  --kc-status-ok-bg: rgba(22, 163, 74, 0.1);
+  --kc-status-ok-border: rgba(22, 163, 74, 0.24);
+
+  --kc-status-warn: #b45309;
+  --kc-status-warn-bg: rgba(245, 158, 11, 0.12);
+  --kc-status-warn-border: rgba(217, 119, 6, 0.25);
+
+  --kc-status-danger: #dc2626;
+  --kc-status-danger-bg: rgba(239, 68, 68, 0.1);
+  --kc-status-danger-border: rgba(220, 38, 38, 0.24);
+
+  --kc-status-info: #6d28d9;
+  --kc-status-info-bg: rgba(124, 58, 237, 0.1);
+  --kc-status-info-border: rgba(124, 58, 237, 0.24);
+
+  /* --- Bento Card Ambient Verläufe --- */
+  --kc-ambient-map: linear-gradient(180deg, rgba(37, 99, 235, 0.08) 0%, rgba(37, 99, 235, 0.02) 48%, rgba(255, 255, 255, 0) 100%);
+  --kc-ambient-calc: linear-gradient(180deg, rgba(99, 102, 241, 0.07) 0%, rgba(99, 102, 241, 0.02) 48%, rgba(255, 255, 255, 0) 100%);
+
+  /* --- Vektor-Straßenkarte (Light Canvas) --- */
+  --kc-map-road-major: rgba(15, 23, 42, 0.12);
+  --kc-map-road-minor: rgba(15, 23, 42, 0.06);
+  --kc-map-road-highway: rgba(37, 99, 235, 0.15);
+  --kc-map-block: rgba(15, 23, 42, 0.03);
+  --kc-map-label: rgba(71, 85, 105, 0.35);
+
+  /* --- Effekte & Schatten --- */
+  --kc-shadow-panel: 0 2px 12px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --kc-shadow-nav: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+@layer base {
+  html {
+    background-color: var(--kc-bg-canvas);
+    color: var(--kc-text-primary);
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--kc-bg-canvas);
+    color: var(--kc-text-primary);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+}
+
+/* Leaflet Hero-Karte (Berlin CARTO Voyager im abgestimmten Dark/Light-Look) */
+.kc-map-fallback-grid {
+  background-color: var(--kc-bg-canvas);
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 60% at 50% 44%, rgba(37, 99, 235, 0.07) 0%, transparent 72%);
+  background-size: 56px 56px, 56px 56px, 100% 100%;
+}
+
+[data-theme="light"] .kc-map-fallback-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 60% at 50% 44%, rgba(37, 99, 235, 0.04) 0%, transparent 72%);
+}
+
+/* Minimalistische Hero-Karte: Native CARTO Dark Matter & Positron Kacheln ohne Invert-Filter */
+.kc-hero-leaflet {
+  background-color: transparent !important;
+  font-family: inherit !important;
+}
+
+.kc-hero-leaflet .leaflet-tile-pane {
+  opacity: 0.94;
+  transition: opacity 260ms ease;
+}
+
+[data-theme="light"] .kc-hero-leaflet .leaflet-tile-pane {
+  opacity: 0.96;
+}
+
+.kc-hero-leaflet.kc-tiles-fallback .leaflet-tile-pane {
+  opacity: 0;
+}
+
+.kc-hero-leaflet .leaflet-control-container {
+  display: none !important;
+}
+
+/* Interaktive GIS-Karte (/map) */
+.kc-berlin-leaflet {
+  background-color: transparent !important;
+  font-family: inherit !important;
+}
+
+.kc-berlin-leaflet .leaflet-tile-pane {
+  filter: invert(96%) hue-rotate(180deg) brightness(0.72) contrast(1.18) saturate(0.18);
+  transition: filter 220ms ease, opacity 260ms ease;
+}
+
+.kc-berlin-leaflet.kc-tiles-fallback .leaflet-tile-pane {
+  opacity: 0;
+}
+
+[data-theme="light"] .kc-berlin-leaflet .leaflet-tile-pane {
+  filter: saturate(0.28) brightness(1.01) contrast(0.96);
+}
+
+.kc-berlin-leaflet .leaflet-control-container {
+  display: none !important;
+}
+
+.kc-sector-label-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.kc-station-pin-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.kc-vertex-handle-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.kc-leaflet-tooltip {
+  background-color: var(--kc-surface-glass-strong) !important;
+  color: var(--kc-text-primary) !important;
+  border: 1px solid var(--kc-border-strong) !important;
+  border-radius: 10px !important;
+  padding: 5px 9px !important;
+  box-shadow: var(--kc-shadow-panel) !important;
+  backdrop-filter: blur(10px);
+}
+
+.kc-leaflet-tooltip::before {
+  border-top-color: var(--kc-border-strong) !important;
+}
+
+/* Strikt tabellarische Monospace-Zahlen nach DIN 5008 */
+.font-mono-tabular {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wiederverwendbare CADKit Glass-Panel-Klassen auf Basis der CSS-Tokens */
+.kc-panel {
+  background-color: var(--kc-surface-glass);
+  backdrop-filter: blur(var(--kc-blur-panel));
+  -webkit-backdrop-filter: blur(var(--kc-blur-panel));
+  border: 1px solid var(--kc-border-panel);
+  border-radius: var(--kc-radius-panel);
+  box-shadow: var(--kc-shadow-panel);
+}
+
+.kc-tile {
+  background-color: var(--kc-surface-tile);
+  border: 1px solid var(--kc-border-subtle);
+  border-radius: var(--kc-radius-tile);
+}
+
+.kc-pill-nav {
+  background-color: var(--kc-surface-pill-nav);
+  backdrop-filter: blur(var(--kc-blur-nav));
+  -webkit-backdrop-filter: blur(var(--kc-blur-nav));
+  border: 1px solid var(--kc-border-strong);
+  border-radius: var(--kc-radius-pill);
+  box-shadow: var(--kc-shadow-nav);
+}
+
+/* Feiner Apple-Range-Slider im Stil von chrome_pjdttJlNF4.jpg */
+input[type="range"].kc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--kc-border-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].kc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid var(--kc-accent-blue);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].kc-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].kc-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid var(--kc-accent-blue);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
