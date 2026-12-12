@@ -1,0 +1,632 @@
+﻿<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:CADKit.Desktop"
+             x:Class="CADKit.Desktop.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- Radien & Typografie -->
+            <CornerRadius x:Key="KcRadiusPanel">16</CornerRadius>
+            <CornerRadius x:Key="KcRadiusTile">14</CornerRadius>
+            <CornerRadius x:Key="KcRadiusControl">10</CornerRadius>
+            <CornerRadius x:Key="KcRadiusPill">999</CornerRadius>
+            <FontFamily x:Key="KcFontMono">JetBrains Mono, Cascadia Mono, Consolas, Menlo, monospace</FontFamily>
+
+            <ResourceDictionary.ThemeDictionaries>
+
+                <!-- DARK MODE (Leitstellen-Schwarz + Mica & Blue Flow) -->
+                <ResourceDictionary x:Key="Dark">
+                    <!-- Flächen & Canvas -->
+                    <SolidColorBrush x:Key="KcBgCanvas" Color="#090B0E" />
+                    <SolidColorBrush x:Key="KcBgCanvasMica" Color="#DE090B0E" />
+                    <SolidColorBrush x:Key="KcBgElevated" Color="#0E1117" />
+                    <SolidColorBrush x:Key="KcSurfaceGlass" Color="#CC11151E" />
+                    <SolidColorBrush x:Key="KcSurfaceGlassStrong" Color="#E0151A25" />
+                    <SolidColorBrush x:Key="KcSurfaceTile" Color="#D6161B25" />
+                    <SolidColorBrush x:Key="KcSurfaceTileHover" Color="#E61C2230" />
+                    <SolidColorBrush x:Key="KcSurfaceSegmented" Color="#B811151D" />
+                    <SolidColorBrush x:Key="KcSurfaceMuted" Color="#10FFFFFF" />
+
+                    <!-- Hairline Borders -->
+                    <SolidColorBrush x:Key="KcBorderSubtle" Color="#10FFFFFF" />
+                    <SolidColorBrush x:Key="KcBorderPanel" Color="#17FFFFFF" />
+                    <SolidColorBrush x:Key="KcBorderStrong" Color="#26FFFFFF" />
+
+                    <!-- Typografie -->
+                    <SolidColorBrush x:Key="KcTextPrimary" Color="#F8FAFC" />
+                    <SolidColorBrush x:Key="KcTextSecondary" Color="#9AA4B2" />
+                    <SolidColorBrush x:Key="KcTextMuted" Color="#6B7485" />
+
+                    <!-- Navigation & Buttons -->
+                    <SolidColorBrush x:Key="KcNavActiveBg" Color="#242563EB" />
+                    <SolidColorBrush x:Key="KcNavActiveBorder" Color="#4D60A5FA" />
+                    <SolidColorBrush x:Key="KcNavActiveText" Color="#F8FAFC" />
+                    <SolidColorBrush x:Key="KcBtnSecondaryBg" Color="#CC141923" />
+                    <SolidColorBrush x:Key="KcBtnSecondaryHover" Color="#E81E2534" />
+                    <SolidColorBrush x:Key="KcBtnSecondaryText" Color="#F1F5F9" />
+
+                    <!-- Akzent (Blau -> leicht helleres Blau) -->
+                    <SolidColorBrush x:Key="KcAccentBlue" Color="#2563EB" />
+                    <SolidColorBrush x:Key="KcAccentBlueLight" Color="#60A5FA" />
+                    <SolidColorBrush x:Key="KcAccentBlueSoft" Color="#242563EB" />
+                    <SolidColorBrush x:Key="KcAccentBlueSoftHover" Color="#362563EB" />
+                    <SolidColorBrush x:Key="KcAccentBlueBorder" Color="#4A3B82F6" />
+
+                    <!-- Semantische Statusfarben -->
+                    <SolidColorBrush x:Key="KcStatusOk" Color="#22C55E" />
+                    <SolidColorBrush x:Key="KcStatusOkBg" Color="#1F22C55E" />
+                    <SolidColorBrush x:Key="KcStatusOkBgHover" Color="#2E22C55E" />
+                    <SolidColorBrush x:Key="KcStatusOkBorder" Color="#4722C55E" />
+                    <SolidColorBrush x:Key="KcStatusWarn" Color="#F59E0B" />
+                    <SolidColorBrush x:Key="KcStatusWarnBg" Color="#1FF59E0B" />
+                    <SolidColorBrush x:Key="KcStatusWarnBorder" Color="#47F59E0B" />
+                    <SolidColorBrush x:Key="KcStatusDanger" Color="#EF4444" />
+                    <SolidColorBrush x:Key="KcStatusInfo" Color="#818CF8" />
+                    <SolidColorBrush x:Key="KcStatusInfoBg" Color="#226366F1" />
+                    <SolidColorBrush x:Key="KcStatusInfoBorder" Color="#4A818CF8" />
+
+                    <!-- Bento Ambient Verläufe -->
+                    <LinearGradientBrush x:Key="KcAmbientMap" StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0" Color="#2B2563EB" />
+                        <GradientStop Offset="0.52" Color="#12142038" />
+                        <GradientStop Offset="1" Color="#0011141B" />
+                    </LinearGradientBrush>
+
+                    <LinearGradientBrush x:Key="KcAmbientCalc" StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0" Color="#263B82F6" />
+                        <GradientStop Offset="0.52" Color="#1218223A" />
+                        <GradientStop Offset="1" Color="#0011141B" />
+                    </LinearGradientBrush>
+
+                    <!-- Dezente Light-Turbulence / Flow Orbs (#2563EB <-> #3B82F6 / #60A5FA) -->
+                    <RadialGradientBrush x:Key="KcFlowOrb1" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+                        <GradientStop Offset="0" Color="#2E2563EB" />
+                        <GradientStop Offset="0.55" Color="#142563EB" />
+                        <GradientStop Offset="1" Color="#002563EB" />
+                    </RadialGradientBrush>
+
+                    <RadialGradientBrush x:Key="KcFlowOrb2" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+                        <GradientStop Offset="0" Color="#263B82F6" />
+                        <GradientStop Offset="0.55" Color="#103B82F6" />
+                        <GradientStop Offset="1" Color="#003B82F6" />
+                    </RadialGradientBrush>
+
+                    <RadialGradientBrush x:Key="KcFlowOrb3" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+                        <GradientStop Offset="0" Color="#1E60A5FA" />
+                        <GradientStop Offset="0.5" Color="#0B60A5FA" />
+                        <GradientStop Offset="1" Color="#0060A5FA" />
+                    </RadialGradientBrush>
+
+                    <!-- Floating Schatten & dezenter Glow -->
+                    <BoxShadows x:Key="KcShadowFloating">0 12 34 0 #66000000, 0 0 28 0 #162563EB</BoxShadows>
+                    <BoxShadows x:Key="KcShadowCard">0 10 26 0 #4D000000, 0 0 18 0 #0F2563EB</BoxShadows>
+                    <BoxShadows x:Key="KcShadowCardHover">0 14 34 0 #66000000, 0 0 28 0 #2B3B82F6</BoxShadows>
+                </ResourceDictionary>
+
+                <!-- LIGHT MODE (RescueOS Apple Light + Mica & Blue Flow) -->
+                <ResourceDictionary x:Key="Light">
+                    <!-- Flächen & Canvas -->
+                    <SolidColorBrush x:Key="KcBgCanvas" Color="#F4F5F7" />
+                    <SolidColorBrush x:Key="KcBgCanvasMica" Color="#E0F4F5F7" />
+                    <SolidColorBrush x:Key="KcBgElevated" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="KcSurfaceGlass" Color="#DBFFFFFF" />
+                    <SolidColorBrush x:Key="KcSurfaceGlassStrong" Color="#F0FFFFFF" />
+                    <SolidColorBrush x:Key="KcSurfaceTile" Color="#E3FFFFFF" />
+                    <SolidColorBrush x:Key="KcSurfaceTileHover" Color="#F5FFFFFF" />
+                    <SolidColorBrush x:Key="KcSurfaceSegmented" Color="#D6EEF2F6" />
+                    <SolidColorBrush x:Key="KcSurfaceMuted" Color="#0D0F172A" />
+
+                    <!-- Hairline Borders -->
+                    <SolidColorBrush x:Key="KcBorderSubtle" Color="#E6E9EF" />
+                    <SolidColorBrush x:Key="KcBorderPanel" Color="#DCE1E9" />
+                    <SolidColorBrush x:Key="KcBorderStrong" Color="#C4CDD9" />
+
+                    <!-- Typografie -->
+                    <SolidColorBrush x:Key="KcTextPrimary" Color="#0F172A" />
+                    <SolidColorBrush x:Key="KcTextSecondary" Color="#475569" />
+                    <SolidColorBrush x:Key="KcTextMuted" Color="#64748B" />
+
+                    <!-- Navigation & Buttons -->
+                    <SolidColorBrush x:Key="KcNavActiveBg" Color="#1F2563EB" />
+                    <SolidColorBrush x:Key="KcNavActiveBorder" Color="#452563EB" />
+                    <SolidColorBrush x:Key="KcNavActiveText" Color="#1D4ED8" />
+                    <SolidColorBrush x:Key="KcBtnSecondaryBg" Color="#E6FFFFFF" />
+                    <SolidColorBrush x:Key="KcBtnSecondaryHover" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="KcBtnSecondaryText" Color="#0F172A" />
+
+                    <!-- Akzent -->
+                    <SolidColorBrush x:Key="KcAccentBlue" Color="#2563EB" />
+                    <SolidColorBrush x:Key="KcAccentBlueLight" Color="#3B82F6" />
+                    <SolidColorBrush x:Key="KcAccentBlueSoft" Color="#1A2563EB" />
+                    <SolidColorBrush x:Key="KcAccentBlueSoftHover" Color="#292563EB" />
+                    <SolidColorBrush x:Key="KcAccentBlueBorder" Color="#3D2563EB" />
+
+                    <!-- Semantische Statusfarben -->
+                    <SolidColorBrush x:Key="KcStatusOk" Color="#15803D" />
+                    <SolidColorBrush x:Key="KcStatusOkBg" Color="#1A16A34A" />
+                    <SolidColorBrush x:Key="KcStatusOkBgHover" Color="#2916A34A" />
+                    <SolidColorBrush x:Key="KcStatusOkBorder" Color="#3D16A34A" />
+                    <SolidColorBrush x:Key="KcStatusWarn" Color="#B45309" />
+                    <SolidColorBrush x:Key="KcStatusWarnBg" Color="#1FF59E0B" />
+                    <SolidColorBrush x:Key="KcStatusWarnBorder" Color="#40D97706" />
+                    <SolidColorBrush x:Key="KcStatusDanger" Color="#DC2626" />
+                    <SolidColorBrush x:Key="KcStatusInfo" Color="#4F46E5" />
+                    <SolidColorBrush x:Key="KcStatusInfoBg" Color="#1A6366F1" />
+                    <SolidColorBrush x:Key="KcStatusInfoBorder" Color="#3D6366F1" />
+
+                    <!-- Bento Ambient Verläufe -->
+                    <LinearGradientBrush x:Key="KcAmbientMap" StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0" Color="#172563EB" />
+                        <GradientStop Offset="0.52" Color="#062563EB" />
+                        <GradientStop Offset="1" Color="#00FFFFFF" />
+                    </LinearGradientBrush>
+
+                    <LinearGradientBrush x:Key="KcAmbientCalc" StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0" Color="#153B82F6" />
+                        <GradientStop Offset="0.52" Color="#053B82F6" />
+                        <GradientStop Offset="1" Color="#00FFFFFF" />
+                    </LinearGradientBrush>
+
+                    <!-- Dezente Light-Turbulence / Flow Orbs -->
+                    <RadialGradientBrush x:Key="KcFlowOrb1" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+                        <GradientStop Offset="0" Color="#1C2563EB" />
+                        <GradientStop Offset="0.55" Color="#0B2563EB" />
+                        <GradientStop Offset="1" Color="#002563EB" />
+                    </RadialGradientBrush>
+
+                    <RadialGradientBrush x:Key="KcFlowOrb2" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+                        <GradientStop Offset="0" Color="#1A3B82F6" />
+                        <GradientStop Offset="0.55" Color="#083B82F6" />
+                        <GradientStop Offset="1" Color="#003B82F6" />
+                    </RadialGradientBrush>
+
+                    <RadialGradientBrush x:Key="KcFlowOrb3" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+                        <GradientStop Offset="0" Color="#1760A5FA" />
+                        <GradientStop Offset="0.5" Color="#0760A5FA" />
+                        <GradientStop Offset="1" Color="#0060A5FA" />
+                    </RadialGradientBrush>
+
+                    <!-- Floating Schatten & dezenter Glow -->
+                    <BoxShadows x:Key="KcShadowFloating">0 8 28 0 #140F172A, 0 0 22 0 #122563EB</BoxShadows>
+                    <BoxShadows x:Key="KcShadowCard">0 4 16 0 #0F0F172A, 0 0 12 0 #0A2563EB</BoxShadows>
+                    <BoxShadows x:Key="KcShadowCardHover">0 10 26 0 #180F172A, 0 0 22 0 #243B82F6</BoxShadows>
+                </ResourceDictionary>
+
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <Fluent2Theme />
+
+        <!-- Globale Typografie -->
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="Inter, Segoe UI, -apple-system, sans-serif" />
+        </Style>
+
+        <Style Selector="TextBlock.mono">
+            <Setter Property="FontFamily" Value="{StaticResource KcFontMono}" />
+        </Style>
+
+        <!-- Langsame, organische Light-Turbulence / Flow Animationen -->
+        <Style Selector="Ellipse.ambient-orb-1">
+            <Style.Animations>
+                <Animation Duration="0:0:22" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.48" />
+                        <Setter Property="TranslateTransform.X" Value="-70" />
+                        <Setter Property="TranslateTransform.Y" Value="-45" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1.0" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1.0" />
+                    </KeyFrame>
+                    <KeyFrame Cue="50%">
+                        <Setter Property="Opacity" Value="0.78" />
+                        <Setter Property="TranslateTransform.X" Value="55" />
+                        <Setter Property="TranslateTransform.Y" Value="35" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1.12" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1.12" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0.56" />
+                        <Setter Property="TranslateTransform.X" Value="-15" />
+                        <Setter Property="TranslateTransform.Y" Value="85" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1.04" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1.04" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Ellipse.ambient-orb-2">
+            <Style.Animations>
+                <Animation Duration="0:0:29" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.62" />
+                        <Setter Property="TranslateTransform.X" Value="65" />
+                        <Setter Property="TranslateTransform.Y" Value="-30" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1.06" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1.06" />
+                    </KeyFrame>
+                    <KeyFrame Cue="50%">
+                        <Setter Property="Opacity" Value="0.38" />
+                        <Setter Property="TranslateTransform.X" Value="-45" />
+                        <Setter Property="TranslateTransform.Y" Value="60" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="0.95" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="0.95" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0.72" />
+                        <Setter Property="TranslateTransform.X" Value="-85" />
+                        <Setter Property="TranslateTransform.Y" Value="-15" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1.1" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1.1" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Ellipse.ambient-orb-3">
+            <Style.Animations>
+                <Animation Duration="0:0:37" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.35" />
+                        <Setter Property="TranslateTransform.X" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="50" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="0.96" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="0.96" />
+                    </KeyFrame>
+                    <KeyFrame Cue="50%">
+                        <Setter Property="Opacity" Value="0.74" />
+                        <Setter Property="TranslateTransform.X" Value="75" />
+                        <Setter Property="TranslateTransform.Y" Value="-45" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1.14" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1.14" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0.46" />
+                        <Setter Property="TranslateTransform.X" Value="-60" />
+                        <Setter Property="TranslateTransform.Y" Value="-20" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1.02" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1.02" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <!-- Seiten-Übergang: 217 ms Fade-out + 218 ms Fade-in = 435 ms gesamt -->
+        <Style Selector="Grid.page-host">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="RenderTransform" Value="translate(0px, 0px) scale(1)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.218" Easing="CubicEaseInOut" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.218" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Grid.page-host.fade-out">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="RenderTransform" Value="translate(0px, 8px) scale(0.992)" />
+        </Style>
+
+        <!-- Floating Sidebar mit 215 ms Animation -->
+        <Style Selector="Border.floating-sidebar">
+            <Setter Property="Width" Value="232" />
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="Margin" Value="12,4,0,12" />
+            <Setter Property="CornerRadius" Value="{StaticResource KcRadiusPanel}" />
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceGlass}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderPanel}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BoxShadow" Value="{DynamicResource KcShadowFloating}" />
+            <Setter Property="ClipToBounds" Value="True" />
+            <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Width" Duration="0:0:0.215" Easing="CubicEaseInOut" />
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.215" Easing="CubicEaseInOut" />
+                    <ThicknessTransition Property="Margin" Duration="0:0:0.215" Easing="CubicEaseInOut" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.215" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.floating-sidebar.collapsed">
+            <Setter Property="Width" Value="0" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Margin" Value="0,4,0,12" />
+            <Setter Property="RenderTransform" Value="translate(-16px, 0px)" />
+        </Style>
+
+        <!-- Rescue Operator Start-Button oben in der Sidebar -->
+        <Style Selector="Button.launch-btn">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="{DynamicResource KcAccentBlueSoft}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcAccentBlueBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.215" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.launch-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.215" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.215" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.launch-btn:pointerover">
+            <Setter Property="RenderTransform" Value="translate(0px, -1px)" />
+        </Style>
+        <Style Selector="Button.launch-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcAccentBlueSoftHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcAccentBlueLight}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+
+        <Style Selector="Button.launch-btn.running">
+            <Setter Property="Foreground" Value="{DynamicResource KcStatusOk}" />
+        </Style>
+        <Style Selector="Button.launch-btn.running /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcStatusOkBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcStatusOkBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcStatusOk}" />
+        </Style>
+        <Style Selector="Button.launch-btn.running:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcStatusOkBgHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcStatusOk}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcStatusOk}" />
+        </Style>
+
+        <!-- Floating Panel & Card Wrapper (weiche Kanten, Schatten & Glow) -->
+        <Style Selector="Border.kc-panel">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceGlass}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderPanel}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{StaticResource KcRadiusPanel}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource KcShadowCard}" />
+        </Style>
+
+        <Style Selector="Border.kc-card-wrap">
+            <Setter Property="CornerRadius" Value="{StaticResource KcRadiusPanel}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource KcShadowCard}" />
+            <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.215" Easing="CubicEaseOut" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.215" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.kc-card-wrap:pointerover">
+            <Setter Property="BoxShadow" Value="{DynamicResource KcShadowCardHover}" />
+            <Setter Property="RenderTransform" Value="translate(0px, -2px)" />
+        </Style>
+
+        <Style Selector="Border.kc-tile-wrap">
+            <Setter Property="CornerRadius" Value="{StaticResource KcRadiusTile}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource KcShadowCard}" />
+            <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.215" Easing="CubicEaseOut" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.215" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.kc-tile-wrap:pointerover">
+            <Setter Property="BoxShadow" Value="{DynamicResource KcShadowCardHover}" />
+            <Setter Property="RenderTransform" Value="translate(0px, -2px)" />
+        </Style>
+
+        <!-- Interaktive Bento- & Modul-Kacheln -->
+        <Style Selector="Button.kc-bento-btn">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="{StaticResource KcRadiusPanel}" />
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceGlass}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderPanel}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.kc-bento-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.215" />
+                    <BrushTransition Property="Background" Duration="0:0:0.215" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.kc-bento-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceGlassStrong}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcAccentBlueBorder}" />
+        </Style>
+
+        <Style Selector="Button.kc-tile-btn">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="18" />
+            <Setter Property="CornerRadius" Value="{StaticResource KcRadiusTile}" />
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTile}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.kc-tile-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.215" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.215" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.kc-tile-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTileHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcAccentBlueBorder}" />
+        </Style>
+
+        <!-- Secondary Button -->
+        <Style Selector="Button.kc-btn-secondary">
+            <Setter Property="Background" Value="{DynamicResource KcBtnSecondaryBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcBtnSecondaryText}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderPanel}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{StaticResource KcRadiusControl}" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.kc-btn-secondary /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.215" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.215" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.kc-btn-secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcBtnSecondaryHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderStrong}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcBtnSecondaryText}" />
+        </Style>
+
+        <!-- Windows Standard 32px Titelleisten-Buttons (46x32) -->
+        <Style Selector="Button.titlebar-btn">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextSecondary}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.titlebar-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.14" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.titlebar-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceMuted}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+
+        <Style Selector="Button.titlebar-close:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcStatusDanger}" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <!-- Kompakte 32px Titelleisten-Aktionen (Sidebar-Toggle, Theme & Reload) -->
+        <Style Selector="Button.titlebar-action">
+            <Setter Property="Width" Value="28" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextSecondary}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.titlebar-action /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.18" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.titlebar-action:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceMuted}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+
+        <!-- Sidebar Navigation (215 ms Animation) -->
+        <Style Selector="Button.nav-btn">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="12,9" />
+            <Setter Property="CornerRadius" Value="{StaticResource KcRadiusControl}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextSecondary}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.215" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.nav-btn /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.215" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.215" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.nav-btn:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+            <Setter Property="RenderTransform" Value="translate(3px, 0px)" />
+        </Style>
+        <Style Selector="Button.nav-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceMuted}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+        <Style Selector="Button.nav-btn.active">
+            <Setter Property="Foreground" Value="{DynamicResource KcNavActiveText}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="RenderTransform" Value="translate(2px, 0px)" />
+        </Style>
+        <Style Selector="Button.nav-btn.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcNavActiveBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcNavActiveBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcNavActiveText}" />
+        </Style>
+        <Style Selector="Button.nav-btn.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcNavActiveBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcNavActiveBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcNavActiveText}" />
+        </Style>
+
+        <!-- Sidebar Sektions-Label -->
+        <Style Selector="TextBlock.nav-section">
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="LetterSpacing" Value="1.1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextMuted}" />
+            <Setter Property="Margin" Value="12,14,0,6" />
+        </Style>
+    </Application.Styles>
+</Application>

@@ -1,0 +1,527 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CADKit.Desktop.Views.MainWindow"
+        Title="CADKit"
+        Width="1320"
+        Height="840"
+        MinWidth="980"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        TransparencyLevelHint="Mica, AcrylicBlur, Blur, None"
+        Background="Transparent"
+        TransparencyBackgroundFallback="{DynamicResource KcBgCanvas}"
+        Foreground="{DynamicResource KcTextPrimary}"
+        WindowDecorations="BorderOnly"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="-1">
+
+    <Border x:Name="RootBorder"
+            Background="{DynamicResource KcBgCanvasMica}"
+            BorderBrush="{DynamicResource KcBorderPanel}"
+            BorderThickness="1"
+            CornerRadius="10"
+            ClipToBounds="True">
+
+        <Grid>
+            <!-- Ambient Light-Turbulence / Flow / Motion-Blur Layer (sehr langsam & dezent) -->
+            <Grid IsHitTestVisible="False" ClipToBounds="True">
+                <Ellipse Classes="ambient-orb-1"
+                         Width="760"
+                         Height="760"
+                         Fill="{DynamicResource KcFlowOrb1}"
+                         HorizontalAlignment="Left"
+                         VerticalAlignment="Top"
+                         Margin="-180,-220,0,0">
+                    <Ellipse.Effect>
+                        <BlurEffect Radius="95" />
+                    </Ellipse.Effect>
+                </Ellipse>
+
+                <Ellipse Classes="ambient-orb-2"
+                         Width="680"
+                         Height="680"
+                         Fill="{DynamicResource KcFlowOrb2}"
+                         HorizontalAlignment="Right"
+                         VerticalAlignment="Top"
+                         Margin="0,-160,-180,0">
+                    <Ellipse.Effect>
+                        <BlurEffect Radius="105" />
+                    </Ellipse.Effect>
+                </Ellipse>
+
+                <Ellipse Classes="ambient-orb-3"
+                         Width="620"
+                         Height="620"
+                         Fill="{DynamicResource KcFlowOrb3}"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Bottom"
+                         Margin="120,0,0,-240">
+                    <Ellipse.Effect>
+                        <BlurEffect Radius="110" />
+                    </Ellipse.Effect>
+                </Ellipse>
+            </Grid>
+
+            <!-- Hauptlayout: 32px Windows-Standard-Titelleiste + Floating Workspace -->
+            <Grid RowDefinitions="32,*">
+
+                <!-- Custom Titelleiste (exakt 32px, nahtlos ohne harte Trennkante) -->
+                <Border Grid.Row="0"
+                        Background="Transparent"
+                        PointerPressed="OnTitleBarPointerPressed">
+
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+
+                        <!-- Sidebar-Toggle + klare CADKit-Wortmarke -->
+                        <StackPanel Grid.Column="0"
+                                    Orientation="Horizontal"
+                                    VerticalAlignment="Center"
+                                    Spacing="8"
+                                    Margin="10,0,0,0">
+                            <Button x:Name="SidebarToggleButton"
+                                    Classes="titlebar-action"
+                                    ToolTip.Tip="Seitenleiste ein-/ausblenden"
+                                    Click="OnSidebarToggleClick">
+                                <PathIcon Width="13"
+                                          Height="13"
+                                          Data="M3,6H21V8H3V6M3,11H15V13H3V11M3,16H21V18H3V16Z" />
+                            </Button>
+
+                            <TextBlock Text="CADKit"
+                                       FontSize="12.5"
+                                       FontWeight="SemiBold"
+                                       LetterSpacing="0.3"
+                                       Foreground="{DynamicResource KcTextPrimary}"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- Freie Drag-Zone -->
+                        <Border Grid.Column="1" Background="Transparent" />
+
+                        <!-- Theme-Toggle + native 46x32 Windows-Steuerelemente -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="ThemeButton"
+                                    Classes="titlebar-action"
+                                    Margin="0,0,6,0"
+                                    ToolTip.Tip="Zu Light Mode wechseln"
+                                    Click="OnThemeClick">
+                                <PathIcon x:Name="ThemeIcon"
+                                          Width="13"
+                                          Height="13"
+                                          Data="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.77C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.83 14.37,18.56L12,22Z" />
+                            </Button>
+
+                            <Button Classes="titlebar-btn"
+                                    ToolTip.Tip="Minimieren"
+                                    Click="OnMinimizeClick">
+                                <PathIcon Width="10" Height="10"
+                                          Data="M4,11H20V13H4V11Z" />
+                            </Button>
+
+                            <Button x:Name="MaximizeButton"
+                                    Classes="titlebar-btn"
+                                    ToolTip.Tip="Maximieren"
+                                    Click="OnMaximizeClick">
+                                <PathIcon x:Name="MaximizeIcon"
+                                          Width="10" Height="10"
+                                          Data="M4,4H20V20H4V4M6,6V18H18V6H6Z" />
+                            </Button>
+
+                            <Button Classes="titlebar-btn titlebar-close"
+                                    ToolTip.Tip="Schließen"
+                                    Click="OnCloseClick">
+                                <PathIcon Width="10" Height="10"
+                                          Data="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                            </Button>
+                        </StackPanel>
+
+                    </Grid>
+                </Border>
+
+                <!-- Hauptbereich: Floating Sidebar + animierter Inhaltsbereich -->
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+
+                    <!-- Floating Sidebar (215 ms Collapse/Expand & Hover Animation) -->
+                    <Border x:Name="SidebarBorder"
+                            Grid.Column="0"
+                            Classes="floating-sidebar">
+
+                        <DockPanel>
+                            <!-- Rescue Operator Launcher direkt oben über der Übersicht -->
+                            <Border DockPanel.Dock="Top" Padding="10,12,10,4">
+                                <Button x:Name="RescueOperatorButton"
+                                        Classes="launch-btn"
+                                        ToolTip.Tip="Rescue Operator in eigenem App-Fenster öffnen"
+                                        Click="OnLaunchRescueOperatorClick">
+                                    <StackPanel Orientation="Horizontal" Spacing="9">
+                                        <PathIcon x:Name="RescueOperatorPlayIcon"
+                                                  Width="13"
+                                                  Height="13"
+                                                  Foreground="{DynamicResource KcAccentBlueLight}"
+                                                  Data="M8,5.14V19.14L19,12.14L8,5.14Z" />
+                                        <Border x:Name="RescueOperatorRunningDot"
+                                                IsVisible="False"
+                                                Width="8"
+                                                Height="8"
+                                                CornerRadius="999"
+                                                Background="{DynamicResource KcStatusOk}"
+                                                VerticalAlignment="Center"
+                                                Margin="2,0,3,0" />
+                                        <TextBlock x:Name="RescueOperatorButtonText"
+                                                   Text="Rescue Operator starten"
+                                                   VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </Border>
+
+                            <ScrollViewer Padding="10,6,10,12">
+                                <StackPanel x:Name="NavStack" Width="210" Spacing="3">
+
+                                    <TextBlock Classes="nav-section" Text="WORKSPACE" Margin="12,6,0,6" />
+
+                                    <Button Classes="nav-btn active" Tag="overview" Click="OnNavClick">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <PathIcon Width="15" Height="15"
+                                                      Data="M3,3H11V11H3V3M13,3H21V11H13V3M3,13H11V21H3V13M13,13H21V21H13V13Z" />
+                                            <TextBlock Text="Übersicht" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <TextBlock Classes="nav-section" Text="PLANUNG &amp; KARTE" />
+
+                                    <Button Classes="nav-btn" Tag="map" Click="OnNavClick">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <PathIcon Width="15" Height="15"
+                                                      Data="M15,19L9,16.89V5L15,7.11M20.5,3C20.44,3 20.39,3 20.34,3L15,5.1L9,3L3.36,4.9C3.15,4.97 3,5.15 3,5.38V20.5A0.5,0.5 0 0,0 3.5,21C3.55,21 3.61,21 3.66,20.97L9,18.9L15,21L20.64,19.1C20.85,19 21,18.85 21,18.62V3.5A0.5,0.5 0 0,0 20.5,3Z" />
+                                            <TextBlock Text="GIS-Karte" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Classes="nav-btn" Tag="bestand" Click="OnNavClick">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <PathIcon Width="15" Height="15"
+                                                      Data="M18,18.5A1.5,1.5 0 0,1 16.5,17A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 19.5,17A1.5,1.5 0 0,1 18,18.5M19.5,9.5L21.46,12H17V9.5M6,18.5A1.5,1.5 0 0,1 4.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,17A1.5,1.5 0 0,1 6,18.5M20,8H17V4H3C1.89,4 1,4.89 1,6V17H3A3,3 0 0,0 6,20A3,3 0 0,0 9,17H15A3,3 0 0,0 18,20A3,3 0 0,0 21,17H23V12L20,8Z" />
+                                            <TextBlock Text="Bestandsplaner" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Classes="nav-btn" Tag="wachplaner" Click="OnNavClick">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <PathIcon Width="15" Height="15"
+                                                      Data="M12,3L2,12H5V20H19V12H22L12,3M9,18V14H15V18H9Z" />
+                                            <TextBlock Text="Wachplaner" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <TextBlock Classes="nav-section" Text="EINSATZ &amp; TOOLS" />
+
+                                    <Button Classes="nav-btn" Tag="calc" Click="OnNavClick">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <PathIcon Width="15" Height="15"
+                                                      Data="M7,2H17A2,2 0 0,1 19,4V20A2,2 0 0,1 17,22H7A2,2 0 0,1 5,20V4A2,2 0 0,1 7,2M7,4V8H17V4H7M7,10V12H9V10H7M11,10V12H13V10H11M15,10V12H17V10H15M7,14V16H9V14H7M11,14V16H13V14H11M15,14V16H17V14H15M7,18V20H9V18H7M11,18V20H13V18H11M15,18V20H17V18H15Z" />
+                                            <TextBlock Text="Minitools" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Classes="nav-btn" Tag="notruf" Click="OnNavClick">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <PathIcon Width="15" Height="15"
+                                                      Data="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+                                            <TextBlock Text="Notrufabfrage" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <TextBlock Classes="nav-section" Text="REFERENZ" />
+
+                                    <Button Classes="nav-btn" Tag="wiki" Click="OnNavClick">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <PathIcon Width="15" Height="15"
+                                                      Data="M18,22A2,2 0 0,0 20,20V4C20,2.89 19.1,2 18,2H12V9L9.5,7.5L7,9V2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18Z" />
+                                            <TextBlock Text="Wiki" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+
+                                </StackPanel>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Rechter Inhaltsbereich mit 435 ms Fade-out/Fade-in Übergang -->
+                    <Grid x:Name="PageContainer"
+                          Grid.Column="1"
+                          Classes="page-host">
+
+                        <!-- ANSICHT 1: Floating Bento-Übersicht -->
+                        <ScrollViewer x:Name="OverviewView" Padding="28,24,28,28">
+                            <StackPanel MaxWidth="1040" HorizontalAlignment="Stretch" Spacing="22">
+
+                                <!-- Aufgeräumter Hub-Header -->
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="CADKit Hub"
+                                               FontSize="26"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource KcTextPrimary}" />
+
+                                    <TextBlock Text="Präzise Planungs- und Rechenwerkzeuge für Rescue Operator – nativ, lokal und ohne Ablenkung."
+                                               FontSize="13.5"
+                                               Foreground="{DynamicResource KcTextSecondary}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <!-- Hero Bento Grid (Floating Cards mit Schatten & Glow) -->
+                                <Grid ColumnDefinitions="*,16,*">
+
+                                    <!-- Hero Card 1: GIS-Karte -->
+                                    <Border Grid.Column="0" Classes="kc-card-wrap">
+                                        <Button Classes="kc-bento-btn"
+                                                Tag="map"
+                                                Click="OnQuickJumpClick">
+                                            <Border CornerRadius="{StaticResource KcRadiusPanel}"
+                                                    Background="{DynamicResource KcAmbientMap}"
+                                                    Padding="22">
+                                                <StackPanel Spacing="14">
+                                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                                        <Border Grid.Column="0"
+                                                                Width="36" Height="36"
+                                                                CornerRadius="10"
+                                                                Background="{DynamicResource KcAccentBlueSoft}"
+                                                                BorderBrush="{DynamicResource KcAccentBlueBorder}"
+                                                                BorderThickness="1">
+                                                            <PathIcon Width="17" Height="17"
+                                                                      Foreground="{DynamicResource KcAccentBlueLight}"
+                                                                      Data="M15,19L9,16.89V5L15,7.11M20.5,3C20.44,3 20.39,3 20.34,3L15,5.1L9,3L3.36,4.9C3.15,4.97 3,5.15 3,5.38V20.5A0.5,0.5 0 0,0 3.5,21C3.55,21 3.61,21 3.66,20.97L9,18.9L15,21L20.64,19.1C20.85,19 21,18.85 21,18.62V3.5A0.5,0.5 0 0,0 20.5,3Z" />
+                                                        </Border>
+                                                        <Border Grid.Column="2"
+                                                                Background="{DynamicResource KcAccentBlueSoft}"
+                                                                BorderBrush="{DynamicResource KcAccentBlueBorder}"
+                                                                BorderThickness="1"
+                                                                CornerRadius="{StaticResource KcRadiusPill}"
+                                                                Padding="9,3"
+                                                                VerticalAlignment="Center">
+                                                            <TextBlock Text="GIS · SEKTOREN"
+                                                                       FontSize="10"
+                                                                       FontWeight="SemiBold"
+                                                                       LetterSpacing="0.7"
+                                                                       Foreground="{DynamicResource KcAccentBlueLight}" />
+                                                        </Border>
+                                                    </Grid>
+
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Text="GIS-Karte"
+                                                                   FontSize="18"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource KcTextPrimary}" />
+                                                        <TextBlock Text="Standorte, Ausrückebereiche, Polygone und Einsatztaktik direkt auf nativer Kartenfläche planen."
+                                                                   FontSize="13"
+                                                                   Foreground="{DynamicResource KcTextSecondary}"
+                                                                   TextWrapping="Wrap" />
+                                                    </StackPanel>
+
+                                                    <TextBlock Text="Modul öffnen →"
+                                                               FontSize="12.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource KcAccentBlueLight}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Button>
+                                    </Border>
+
+                                    <!-- Hero Card 2: Minitools & Rechner -->
+                                    <Border Grid.Column="2" Classes="kc-card-wrap">
+                                        <Button Classes="kc-bento-btn"
+                                                Tag="calc"
+                                                Click="OnQuickJumpClick">
+                                            <Border CornerRadius="{StaticResource KcRadiusPanel}"
+                                                    Background="{DynamicResource KcAmbientCalc}"
+                                                    Padding="22">
+                                                <StackPanel Spacing="14">
+                                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                                        <Border Grid.Column="0"
+                                                                Width="36" Height="36"
+                                                                CornerRadius="10"
+                                                                Background="{DynamicResource KcStatusInfoBg}"
+                                                                BorderBrush="{DynamicResource KcStatusInfoBorder}"
+                                                                BorderThickness="1">
+                                                            <PathIcon Width="17" Height="17"
+                                                                      Foreground="{DynamicResource KcStatusInfo}"
+                                                                      Data="M7,2H17A2,2 0 0,1 19,4V20A2,2 0 0,1 17,22H7A2,2 0 0,1 5,20V4A2,2 0 0,1 7,2M7,4V8H17V4H7M7,10V12H9V10H7M11,10V12H13V10H11M15,10V12H17V10H15M7,14V16H9V14H7M11,14V16H13V14H11M15,14V16H17V14H15M7,18V20H9V18H7M11,18V20H13V18H11M15,18V20H17V18H15Z" />
+                                                        </Border>
+                                                        <Border Grid.Column="2"
+                                                                Background="{DynamicResource KcStatusInfoBg}"
+                                                                BorderBrush="{DynamicResource KcStatusInfoBorder}"
+                                                                BorderThickness="1"
+                                                                CornerRadius="{StaticResource KcRadiusPill}"
+                                                                Padding="9,3"
+                                                                VerticalAlignment="Center">
+                                                            <TextBlock Classes="mono"
+                                                                       Text="DIN 5008"
+                                                                       FontSize="10"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="{DynamicResource KcStatusInfo}" />
+                                                        </Border>
+                                                    </Grid>
+
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Text="Minitools &amp; Rechner"
+                                                                   FontSize="18"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource KcTextPrimary}" />
+                                                        <TextBlock Text="Finanz-, Ausbau- und Einsatzrechner mit tabellarischen Monospace-Werten und sofortiger Rückmeldung."
+                                                                   FontSize="13"
+                                                                   Foreground="{DynamicResource KcTextSecondary}"
+                                                                   TextWrapping="Wrap" />
+                                                    </StackPanel>
+
+                                                    <TextBlock Text="Modul öffnen →"
+                                                               FontSize="12.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource KcStatusInfo}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Button>
+                                    </Border>
+                                </Grid>
+
+                                <!-- Sekundäre Floating Modul-Kacheln -->
+                                <StackPanel Spacing="12">
+                                    <TextBlock Text="WEITERE MODULE"
+                                               FontSize="11"
+                                               FontWeight="SemiBold"
+                                               LetterSpacing="1"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+
+                                    <Grid ColumnDefinitions="*,14,*,14,*,14,*">
+                                        <Border Grid.Column="0" Classes="kc-tile-wrap">
+                                            <Button Classes="kc-tile-btn" Tag="bestand" Click="OnQuickJumpClick">
+                                                <StackPanel Spacing="8">
+                                                    <PathIcon Width="16" Height="16" HorizontalAlignment="Left"
+                                                              Foreground="{DynamicResource KcTextSecondary}"
+                                                              Data="M18,18.5A1.5,1.5 0 0,1 16.5,17A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 19.5,17A1.5,1.5 0 0,1 18,18.5M19.5,9.5L21.46,12H17V9.5M6,18.5A1.5,1.5 0 0,1 4.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,17A1.5,1.5 0 0,1 6,18.5M20,8H17V4H3C1.89,4 1,4.89 1,6V17H3A3,3 0 0,0 6,20A3,3 0 0,0 9,17H15A3,3 0 0,0 18,20A3,3 0 0,0 21,17H23V12L20,8Z" />
+                                                    <TextBlock Text="Bestandsplaner" FontSize="14" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                                    <TextBlock Text="Fuhrpark, Wachenbestand &amp; Import." FontSize="12"
+                                                               Foreground="{DynamicResource KcTextMuted}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </Button>
+                                        </Border>
+
+                                        <Border Grid.Column="2" Classes="kc-tile-wrap">
+                                            <Button Classes="kc-tile-btn" Tag="wachplaner" Click="OnQuickJumpClick">
+                                                <StackPanel Spacing="8">
+                                                    <PathIcon Width="16" Height="16" HorizontalAlignment="Left"
+                                                              Foreground="{DynamicResource KcTextSecondary}"
+                                                              Data="M12,3L2,12H5V20H19V12H22L12,3M9,18V14H15V18H9Z" />
+                                                    <TextBlock Text="Wachplaner" FontSize="14" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                                    <TextBlock Text="Stellplätze, Ausbau &amp; Struktur." FontSize="12"
+                                                               Foreground="{DynamicResource KcTextMuted}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </Button>
+                                        </Border>
+
+                                        <Border Grid.Column="4" Classes="kc-tile-wrap">
+                                            <Button Classes="kc-tile-btn" Tag="notruf" Click="OnQuickJumpClick">
+                                                <StackPanel Spacing="8">
+                                                    <PathIcon Width="16" Height="16" HorizontalAlignment="Left"
+                                                              Foreground="{DynamicResource KcTextSecondary}"
+                                                              Data="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+                                                    <TextBlock Text="Notrufabfrage" FontSize="14" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                                    <TextBlock Text="Strukturierte Abfrage-Maske." FontSize="12"
+                                                               Foreground="{DynamicResource KcTextMuted}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </Button>
+                                        </Border>
+
+                                        <Border Grid.Column="6" Classes="kc-tile-wrap">
+                                            <Button Classes="kc-tile-btn" Tag="wiki" Click="OnQuickJumpClick">
+                                                <StackPanel Spacing="8">
+                                                    <PathIcon Width="16" Height="16" HorizontalAlignment="Left"
+                                                              Foreground="{DynamicResource KcTextSecondary}"
+                                                              Data="M18,22A2,2 0 0,0 20,20V4C20,2.89 19.1,2 18,2H12V9L9.5,7.5L7,9V2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18Z" />
+                                                    <TextBlock Text="Wiki" FontSize="14" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                                    <TextBlock Text="Fahrzeuge, Wachen &amp; Doku." FontSize="12"
+                                                               Foreground="{DynamicResource KcTextMuted}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </Button>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- ANSICHT 2: Floating Modul-Hülle -->
+                        <ScrollViewer x:Name="ModuleView" IsVisible="False" Padding="28,24,28,28">
+                            <StackPanel MaxWidth="1040" HorizontalAlignment="Stretch" Spacing="20">
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Grid.Column="0" Spacing="6">
+                                        <Border Background="{DynamicResource KcAccentBlueSoft}"
+                                                BorderBrush="{DynamicResource KcAccentBlueBorder}"
+                                                BorderThickness="1"
+                                                CornerRadius="{StaticResource KcRadiusPill}"
+                                                Padding="10,3"
+                                                HorizontalAlignment="Left">
+                                            <TextBlock x:Name="ModuleBadgeText"
+                                                       Text="MODUL"
+                                                       FontSize="10.5"
+                                                       FontWeight="SemiBold"
+                                                       LetterSpacing="0.8"
+                                                       Foreground="{DynamicResource KcAccentBlueLight}" />
+                                        </Border>
+
+                                        <TextBlock x:Name="ModuleHeadingText"
+                                                   Text="Modultitel"
+                                                   FontSize="24"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource KcTextPrimary}" />
+
+                                        <TextBlock x:Name="ModuleDescriptionText"
+                                                   Text="Beschreibung"
+                                                   FontSize="13.5"
+                                                   Foreground="{DynamicResource KcTextSecondary}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+
+                                    <Button Grid.Column="1"
+                                            Classes="kc-btn-secondary"
+                                            Tag="overview"
+                                            Content="← Übersicht"
+                                            VerticalAlignment="Top"
+                                            Click="OnQuickJumpClick" />
+                                </Grid>
+
+                                <Border Classes="kc-panel" Padding="24">
+                                    <StackPanel Spacing="12">
+                                        <Border Background="{DynamicResource KcStatusWarnBg}"
+                                                BorderBrush="{DynamicResource KcStatusWarnBorder}"
+                                                BorderThickness="1"
+                                                CornerRadius="{StaticResource KcRadiusPill}"
+                                                Padding="9,3"
+                                                HorizontalAlignment="Left">
+                                            <TextBlock Text="BEREIT FÜR 1:1-PORT"
+                                                       FontSize="10.5"
+                                                       FontWeight="SemiBold"
+                                                       LetterSpacing="0.7"
+                                                       Foreground="{DynamicResource KcStatusWarn}" />
+                                        </Border>
+
+                                        <TextBlock x:Name="ModuleStatusText"
+                                                   Text="Dieses Modul wird als Nächstes nativ aus der Webapp portiert."
+                                                   FontSize="13.5"
+                                                   Foreground="{DynamicResource KcTextSecondary}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+
+                            </StackPanel>
+                        </ScrollViewer>
+
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

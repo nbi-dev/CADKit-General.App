@@ -155,3 +155,22 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# CADKit Native App (.NET / Avalonia)
+native-app/**/bin/
+native-app/**/obj/
+native-app/.vs/
+native-app/**/*.user
+
+# Lokale Release-Pakete (werden über GitHub Releases verteilt)
+packages/*
+!packages/.gitkeep
+!packages/windows/
+packages/windows/*
+!packages/windows/.gitkeep
+!packages/linux/
+packages/linux/*
+!packages/linux/.gitkeep
+!packages/macos/
+packages/macos/*
+!packages/macos/.gitkeep
