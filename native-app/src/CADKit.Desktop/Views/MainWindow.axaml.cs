@@ -315,6 +315,7 @@ private void ApplyModuleContent(string key)
         OverviewView.IsVisible = false;
         GisMapModuleView.IsVisible = false;
         CalcModuleView.IsVisible = false;
+        NotrufModuleView.IsVisible = false;
         ModuleView.IsVisible = false;
 
         if (string.Equals(key, "overview", StringComparison.OrdinalIgnoreCase))
@@ -336,6 +337,12 @@ private void ApplyModuleContent(string key)
             return;
         }
 
+        if (string.Equals(key, "notruf", StringComparison.OrdinalIgnoreCase))
+        {
+            NotrufModuleView.IsVisible = true;
+            return;
+        }
+
         var (badge, title, description, status) = key switch
         {
             "bestand" => (
@@ -348,11 +355,6 @@ private void ApplyModuleContent(string key)
                 "Wachplaner",
                 "Stellplatz-, Ausbau- und Standortplanung für Feuerwehr, Rettungsdienst und Polizei.",
                 "Nächster Schritt für dieses Modul: Native Wach- und Stellplatz-Konfiguration mit lokalem Speicher."),
-            "notruf" => (
-                "EINSATZ · LEITSTELLE",
-                "Notrufabfrage",
-                "Strukturierte Abfrage-Maske für schnelle Einsatzaufnahme auf dem Zweitmonitor.",
-                "Nächster Schritt für dieses Modul: Native Abfrage-Workflows mit Tastatur-Shortcuts."),
             "wiki" => (
                 "REFERENZ · WISSEN",
                 "Wiki & Dokumentation",
@@ -365,7 +367,7 @@ private void ApplyModuleContent(string key)
                 "Bereit.")
         };
 
-ModuleBadgeText.Text = badge;
+        ModuleBadgeText.Text = badge;
         ModuleHeadingText.Text = title;
         ModuleDescriptionText.Text = description;
         ModuleStatusText.Text = status;

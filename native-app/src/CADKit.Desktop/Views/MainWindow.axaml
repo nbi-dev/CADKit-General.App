@@ -487,6 +487,8 @@
                         <modules:GisMapView x:Name="GisMapModuleView" IsVisible="False" />
                         <!-- ANSICHT 2b: 100 % Native Minitools & Rechner -->
                         <modules:CalcView x:Name="CalcModuleView" IsVisible="False" />
+                        <!-- ANSICHT 2c: 100 % Native Notrufabfrage -->
+                        <modules:NotrufView x:Name="NotrufModuleView" IsVisible="False" />
                         <!-- ANSICHT 3: Floating Modul-Hülle für weitere Module -->
                         <ScrollViewer x:Name="ModuleView" IsVisible="False" Padding="28,24,28,28">
                             <StackPanel MaxWidth="1040" HorizontalAlignment="Stretch" Spacing="20">
