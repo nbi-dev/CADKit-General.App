@@ -8,7 +8,9 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
+using CADKit.Desktop.Services;
 
 namespace CADKit.Desktop.Views;
 
@@ -32,14 +34,39 @@ public partial class MainWindow : Window
     private bool _isSidebarCollapsed;
     private string _currentModuleKey = "overview";
     private CancellationTokenSource? _navigationCts;
+    private CancellationTokenSource? _serverCheckCts;
     private RescueOperatorWindow? _rescueOperatorWindow;
+
+    private readonly DispatcherTimer _serverCheckTimer;
+    private bool _isServerChecking = true;
+    private bool _isServerReachable;
+    private string _serverStatusDetail = "Prüfe Verbindung zu game.rescue-operator.com...";
 
     public MainWindow()
     {
         InitializeComponent();
         ApplyModuleContent("overview");
         UpdateNavSelection("overview");
-        UpdateRescueOperatorButton(isRunning: false);
+        UpdateRescueOperatorButton();
+
+        _serverCheckTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromSeconds(30)
+        };
+        _serverCheckTimer.Tick += async (_, _) => await RefreshServerAvailabilityAsync();
+        _serverCheckTimer.Start();
+
+        _ = RefreshServerAvailabilityAsync();
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        _serverCheckTimer.Stop();
+        _serverCheckCts?.Cancel();
+        _serverCheckCts?.Dispose();
+        _navigationCts?.Cancel();
+        _navigationCts?.Dispose();
+        base.OnClosed(e);
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -50,6 +77,37 @@ public partial class MainWindow : Window
         {
             UpdateMaximizeState();
         }
+    }
+
+    private async Task RefreshServerAvailabilityAsync()
+    {
+        _serverCheckCts?.Cancel();
+        _serverCheckCts?.Dispose();
+        _serverCheckCts = new CancellationTokenSource();
+
+        _isServerChecking = true;
+        UpdateRescueOperatorButton();
+
+        try
+        {
+            var (isReachable, detail) = await GisOnlineService.CheckRescueOperatorAvailabilityAsync(_serverCheckCts.Token);
+            _isServerReachable = isReachable;
+            _serverStatusDetail = detail;
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+        finally
+        {
+            _isServerChecking = false;
+            UpdateRescueOperatorButton();
+        }
+    }
+
+    private async void OnRecheckServerClick(object? sender, RoutedEventArgs e)
+    {
+        await RefreshServerAvailabilityAsync();
     }
 
     private void OnTitleBarPointerPressed(object? sender, PointerPressedEventArgs e)
@@ -83,10 +141,13 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (!_isServerReachable)
+            return;
+
         _rescueOperatorWindow = new RescueOperatorWindow();
         _rescueOperatorWindow.Closed += OnRescueOperatorClosed;
         _rescueOperatorWindow.Show();
-        UpdateRescueOperatorButton(isRunning: true);
+        UpdateRescueOperatorButton();
     }
 
     private void OnRescueOperatorClosed(object? sender, EventArgs e)
@@ -97,22 +158,50 @@ public partial class MainWindow : Window
             _rescueOperatorWindow = null;
         }
 
-        UpdateRescueOperatorButton(isRunning: false);
+        UpdateRescueOperatorButton();
     }
 
-    private void UpdateRescueOperatorButton(bool isRunning)
+    private void UpdateRescueOperatorButton()
     {
-        RescueOperatorButton.Classes.Set("running", isRunning);
-        RescueOperatorPlayIcon.IsVisible = !isRunning;
-        RescueOperatorRunningDot.IsVisible = isRunning;
-        RescueOperatorButtonText.Text = isRunning
-            ? "Rescue Operator läuft"
-            : "Rescue Operator starten";
-        ToolTip.SetTip(
-            RescueOperatorButton,
-            isRunning
-                ? "Rescue Operator läuft – klicken zum Fokussieren"
-                : "Rescue Operator in eigenem App-Fenster öffnen");
+        var isRunning = _rescueOperatorWindow is not null;
+
+        if (isRunning)
+        {
+            RescueOperatorButton.IsEnabled = true;
+            RescueOperatorButton.Classes.Set("running", true);
+            RescueOperatorPlayIcon.IsVisible = false;
+            RescueOperatorLockIcon.IsVisible = false;
+            RescueOperatorRunningDot.IsVisible = true;
+            RescueOperatorButtonText.Text = "Rescue Operator läuft";
+            RecheckServerButton.IsVisible = false;
+            RescueOperatorStatusHint.IsVisible = false;
+            ToolTip.SetTip(RescueOperatorButton, "Rescue Operator läuft – klicken zum Fokussieren");
+            return;
+        }
+
+        RescueOperatorButton.Classes.Set("running", false);
+        RescueOperatorRunningDot.IsVisible = false;
+
+        if (_isServerReachable)
+        {
+            RescueOperatorButton.IsEnabled = true;
+            RescueOperatorPlayIcon.IsVisible = true;
+            RescueOperatorLockIcon.IsVisible = false;
+            RescueOperatorButtonText.Text = "Rescue Operator starten";
+            RecheckServerButton.IsVisible = false;
+            RescueOperatorStatusHint.IsVisible = false;
+            ToolTip.SetTip(RescueOperatorButton, "Rescue Operator in eigenem App-Fenster öffnen");
+            return;
+        }
+
+        RescueOperatorButton.IsEnabled = false;
+        RescueOperatorPlayIcon.IsVisible = false;
+        RescueOperatorLockIcon.IsVisible = true;
+        RescueOperatorButtonText.Text = _isServerChecking ? "Prüfe Server..." : "Server offline";
+        RecheckServerButton.IsVisible = !_isServerChecking;
+        RescueOperatorStatusHint.Text = _serverStatusDetail;
+        RescueOperatorStatusHint.IsVisible = !_isServerChecking;
+        ToolTip.SetTip(RescueOperatorButton, _serverStatusDetail);
     }
 
     private void OnSidebarToggleClick(object? sender, RoutedEventArgs e)
@@ -226,17 +315,22 @@ public partial class MainWindow : Window
         if (string.Equals(key, "overview", StringComparison.OrdinalIgnoreCase))
         {
             OverviewView.IsVisible = true;
+            GisMapModuleView.IsVisible = false;
             ModuleView.IsVisible = false;
+            return;
+        }
+
+        if (string.Equals(key, "map", StringComparison.OrdinalIgnoreCase))
+        {
+            OverviewView.IsVisible = false;
+            ModuleView.IsVisible = false;
+            GisMapModuleView.IsVisible = true;
+            GisMapModuleView.OnModuleActivated();
             return;
         }
 
         var (badge, title, description, status) = key switch
         {
-            "map" => (
-                "GIS · KARTE",
-                "GIS-Karte",
-                "Interaktive native Kartenfläche für Wachen, Sektor-Polygone und Einsatzplanung.",
-                "Nächster Schritt für dieses Modul: Native Kachel- & Vektorkarte mit Dark/Light-Theme und Sektor-Bearbeitung."),
             "bestand" => (
                 "PLANUNG · FUHRPARK",
                 "Bestandsplaner",
@@ -275,6 +369,7 @@ public partial class MainWindow : Window
         ModuleStatusText.Text = status;
 
         OverviewView.IsVisible = false;
+        GisMapModuleView.IsVisible = false;
         ModuleView.IsVisible = true;
     }
 }

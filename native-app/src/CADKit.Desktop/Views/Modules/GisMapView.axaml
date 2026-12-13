@@ -1,0 +1,461 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:CADKit.Desktop.Controls"
+             x:Class="CADKit.Desktop.Views.Modules.GisMapView">
+
+    <Grid Margin="12,4,12,12" ColumnDefinitions="344,12,*">
+
+        <!-- Linkes Floating GIS-Kontrollpanel -->
+        <Border Grid.Column="0"
+                Classes="kc-panel"
+                BoxShadow="{DynamicResource KcShadowFloating}"
+                ClipToBounds="True">
+
+            <ScrollViewer Padding="14">
+                <StackPanel Spacing="14">
+
+                    <!-- Kopfzeile & Region -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="GIS-KARTE · REALBAU"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       LetterSpacing="1"
+                                       Foreground="{DynamicResource KcAccentBlueLight}" />
+                            <TextBlock x:Name="RegionTitleText"
+                                       Text="Berlin Mitte"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource KcTextPrimary}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+
+                        <Button Grid.Column="1"
+                                Classes="gis-action-btn"
+                                VerticalAlignment="Center"
+                                ToolTip.Tip="Workspace als GeoJSON exportieren"
+                                Click="OnExportGeoJsonClick">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <PathIcon Width="12" Height="12"
+                                          Data="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" />
+                                <TextBlock Text="GeoJSON" FontSize="11.5" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Ortsuche (Nominatim + lokaler Cache) -->
+                    <StackPanel Spacing="6">
+                        <Grid ColumnDefinitions="*,6,Auto">
+                            <TextBox x:Name="PlaceSearchBox"
+                                     Grid.Column="0"
+                                     Classes="kc-input"
+                                     Watermark="Ort, Gemeinde oder Kreis suchen..."
+                                     KeyDown="OnPlaceSearchKeyDown" />
+                            <Button x:Name="PlaceSearchButton"
+                                    Grid.Column="2"
+                                    Classes="gis-action-btn"
+                                    Content="Suchen"
+                                    Click="OnPlaceSearchClick" />
+                        </Grid>
+
+                        <TextBlock x:Name="SearchStatusText"
+                                   IsVisible="False"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource KcTextMuted}"
+                                   TextWrapping="Wrap" />
+
+                        <Border x:Name="SearchResultsPanel"
+                                IsVisible="False"
+                                Background="{DynamicResource KcSurfaceTile}"
+                                BorderBrush="{DynamicResource KcBorderPanel}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="4">
+                            <StackPanel x:Name="SearchResultsStack" Spacing="2" />
+                        </Border>
+
+                        <Button x:Name="ApplyBoundaryButton"
+                                IsVisible="False"
+                                Classes="gis-accent-btn"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Content="OSM-Gemeindegrenze übernehmen"
+                                Click="OnApplyOsmBoundaryClick" />
+                    </StackPanel>
+
+                    <!-- Leitstellen-Stufe & Flächen-Budget -->
+                    <Border Background="{DynamicResource KcSurfaceTile}"
+                            BorderBrush="{DynamicResource KcBorderSubtle}"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="12">
+                        <StackPanel Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Grid.Column="0"
+                                           Text="LEITSTELLEN-STUFE"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           LetterSpacing="0.9"
+                                           Foreground="{DynamicResource KcTextMuted}"
+                                           VerticalAlignment="Center" />
+                                <Border x:Name="BudgetStatusBadge"
+                                        Grid.Column="1"
+                                        Classes="gis-status-badge ok"
+                                        BorderThickness="1"
+                                        CornerRadius="999"
+                                        Padding="8,2">
+                                    <TextBlock x:Name="BudgetStatusText"
+                                               Classes="gis-status-text ok"
+                                               Text="Optimal"
+                                               FontSize="10.5"
+                                               FontWeight="SemiBold" />
+                                </Border>
+                            </Grid>
+
+                            <!-- Stufen 1 bis 7 -->
+                            <UniformGrid x:Name="StageButtonsGrid" Columns="7" Rows="1">
+                                <Button Classes="gis-stage-btn active" Tag="1" Content="1" Click="OnStageClick" Margin="0,0,3,0" />
+                                <Button Classes="gis-stage-btn" Tag="2" Content="2" Click="OnStageClick" Margin="1.5,0" />
+                                <Button Classes="gis-stage-btn" Tag="3" Content="3" Click="OnStageClick" Margin="1.5,0" />
+                                <Button Classes="gis-stage-btn" Tag="4" Content="4" Click="OnStageClick" Margin="1.5,0" />
+                                <Button Classes="gis-stage-btn" Tag="5" Content="5" Click="OnStageClick" Margin="1.5,0" />
+                                <Button Classes="gis-stage-btn" Tag="6" Content="6" Click="OnStageClick" Margin="1.5,0" />
+                                <Button Classes="gis-stage-btn" Tag="7" Content="7" Click="OnStageClick" Margin="3,0,0,0" />
+                            </UniformGrid>
+
+                            <!-- DIN 5008 Messwerte (sauber zweizeilig ohne Überlappung) -->
+                            <StackPanel Spacing="2">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock x:Name="AreaValueText"
+                                               Grid.Column="0"
+                                               Classes="mono"
+                                               Text="76,12 km²"
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                    <TextBlock x:Name="AreaRatioText"
+                                               Grid.Column="1"
+                                               Classes="mono gis-status-text ok"
+                                               Text="96,9 %"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+                                <TextBlock x:Name="AreaLimitText"
+                                           Classes="mono"
+                                           Text="Limit: 78,54 km² (R 5 km · Min 70,69 km²)"
+                                           FontSize="10.5"
+                                           Foreground="{DynamicResource KcTextMuted}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <!-- Nativer Status-Balken -->
+                            <Border Height="7"
+                                    CornerRadius="999"
+                                    Background="{DynamicResource KcSurfaceSegmented}"
+                                    ClipToBounds="True">
+                                <Grid x:Name="BudgetTrackGrid" ColumnDefinitions="97*,3*">
+                                    <Border x:Name="BudgetFillBar"
+                                            Grid.Column="0"
+                                            Classes="gis-progress-fill ok"
+                                            CornerRadius="999" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Polygon-Steuerung -->
+                            <Grid ColumnDefinitions="*,4,Auto,4,Auto">
+                                <Button Grid.Column="0"
+                                        Classes="gis-action-btn"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        Content="Stufen-Ring"
+                                        ToolTip.Tip="Reguläres Stufen-Polygon im Kartenmittelpunkt erzeugen"
+                                        Click="OnGenerateStagePolygonClick" />
+                                <Button Grid.Column="2"
+                                        Classes="gis-action-btn"
+                                        Content="Undo"
+                                        ToolTip.Tip="Letzten Polygon-Punkt entfernen"
+                                        Click="OnUndoVertexClick" />
+                                <Button Grid.Column="4"
+                                        Classes="gis-action-btn"
+                                        Content="Leeren"
+                                        ToolTip.Tip="Polygon löschen"
+                                        Click="OnClearPolygonClick" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Anfahrt, Isochrone & Offline-Kacheln -->
+                    <Border Background="{DynamicResource KcSurfaceTile}"
+                            BorderBrush="{DynamicResource KcBorderSubtle}"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="TAKTIK &amp; OPTIONEN"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       LetterSpacing="0.9"
+                                       Foreground="{DynamicResource KcTextMuted}" />
+
+                            <CheckBox x:Name="IsochroneCheck"
+                                      Content="8-Minuten-Isochrone anzeigen"
+                                      FontSize="12"
+                                      IsChecked="True"
+                                      IsCheckedChanged="OnOptionChanged" />
+                            <CheckBox x:Name="FfDelayCheck"
+                                      Content="FF-Ausrückzeit (+210 s) einrechnen"
+                                      FontSize="12"
+                                      IsChecked="True"
+                                      IsCheckedChanged="OnOptionChanged" />
+                            <CheckBox x:Name="EmergencyRightsCheck"
+                                      Content="Sonderrechte (-20 % Fahrzeit)"
+                                      FontSize="12"
+                                      IsChecked="True"
+                                      IsCheckedChanged="OnOptionChanged" />
+                            <CheckBox x:Name="OfflineOnlyCheck"
+                                      Content="Strikt Offline (nur Cache / Raster)"
+                                      FontSize="12"
+                                      IsChecked="False"
+                                      IsCheckedChanged="OnOptionChanged" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- OSM-Wachen im Ausschnitt -->
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="WACHEN IM AUSSCHNITT"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       LetterSpacing="0.9"
+                                       Foreground="{DynamicResource KcTextMuted}"
+                                       VerticalAlignment="Center" />
+                            <TextBlock x:Name="StationsCountText"
+                                       Grid.Column="1"
+                                       Classes="mono"
+                                       Text="0"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource KcTextSecondary}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Button x:Name="LoadStationsButton"
+                                Classes="gis-accent-btn"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Content="OSM-Wachen hier laden"
+                                Click="OnLoadStationsClick" />
+
+                        <TextBlock x:Name="StationsStatusText"
+                                   Text="Lokal gecachte oder live geladene Wachen erscheinen hier."
+                                   FontSize="11"
+                                   Foreground="{DynamicResource KcTextMuted}"
+                                   TextWrapping="Wrap" />
+
+                        <!-- Org-Filter -->
+                        <UniformGrid x:Name="OrgFilterGrid" Columns="4" Rows="1">
+                            <Button Classes="gis-pill active" Tag="ALLE" Content="Alle" Click="OnOrgFilterClick" Margin="0,0,3,0" />
+                            <Button Classes="gis-pill" Tag="FW" Content="FW" Click="OnOrgFilterClick" Margin="1.5,0" />
+                            <Button Classes="gis-pill" Tag="RD" Content="RD" Click="OnOrgFilterClick" Margin="1.5,0" />
+                            <Button Classes="gis-pill" Tag="POL" Content="POL" Click="OnOrgFilterClick" Margin="3,0,0,0" />
+                        </UniformGrid>
+
+                        <TextBox x:Name="StationFilterBox"
+                                 Classes="kc-input"
+                                 Watermark="Wachen filtern (Name, Adresse, OSM-ID)..."
+                                 TextChanged="OnStationFilterTextChanged" />
+
+                        <!-- Detail-Karte der gewählten Wache -->
+                        <Border x:Name="SelectedStationPanel"
+                                IsVisible="False"
+                                Background="{DynamicResource KcAccentBlueSoft}"
+                                BorderBrush="{DynamicResource KcAccentBlueBorder}"
+                                BorderThickness="1"
+                                CornerRadius="11"
+                                Padding="10">
+                            <StackPanel Spacing="6">
+                                <TextBlock x:Name="SelectedStationNameText"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource KcTextPrimary}"
+                                           TextWrapping="Wrap" />
+                                <TextBlock x:Name="SelectedStationMetaText"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource KcTextSecondary}"
+                                           TextWrapping="Wrap" />
+                                <Grid ColumnDefinitions="*,6,Auto">
+                                    <Button x:Name="CopyReportButton"
+                                            Grid.Column="0"
+                                            Classes="gis-action-btn"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            Content="OSM-Meldung kopieren"
+                                            Click="OnCopyReportClick" />
+                                    <Button Grid.Column="2"
+                                            Classes="gis-action-btn"
+                                            Content="Route"
+                                            ToolTip.Tip="Anfahrts-Routenmodus aktivieren"
+                                            Click="OnActivateRouteFromStationClick" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Scrollbare Wachenliste -->
+                        <StackPanel x:Name="StationsListStack" Spacing="4" />
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Rechte native Skia-Kartenfläche mit Floating-Overlays -->
+        <Border Grid.Column="2"
+                CornerRadius="{StaticResource KcRadiusPanel}"
+                BorderBrush="{DynamicResource KcBorderPanel}"
+                BorderThickness="1"
+                BoxShadow="{DynamicResource KcShadowFloating}"
+                ClipToBounds="True">
+
+            <Grid>
+                <!-- 100 % Nativer Skia-Karten-Canvas -->
+                <controls:NativeMapCanvas x:Name="MapCanvas" />
+
+                <!-- Oben Mitte: Floating Werkzeug-Leiste -->
+                <Border Background="{DynamicResource KcSurfaceGlassStrong}"
+                        BorderBrush="{DynamicResource KcBorderStrong}"
+                        BorderThickness="1"
+                        CornerRadius="999"
+                        Padding="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,12,0,0"
+                        BoxShadow="{DynamicResource KcShadowCard}">
+                    <StackPanel x:Name="ToolModeStack" Orientation="Horizontal" Spacing="4">
+                        <Button Classes="gis-tool-btn active" Tag="inspect" Content="Inspektor" Click="OnToolModeClick" />
+                        <Button Classes="gis-tool-btn" Tag="draw" Content="Polygon zeichnen" Click="OnToolModeClick" />
+                        <Button Classes="gis-tool-btn" Tag="route" Content="Anfahrts-Route" Click="OnToolModeClick" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Oben Rechts: Zoom & Zentrieren -->
+                <Border Background="{DynamicResource KcSurfaceGlassStrong}"
+                        BorderBrush="{DynamicResource KcBorderPanel}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="4"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,12,12,0"
+                        BoxShadow="{DynamicResource KcShadowCard}">
+                    <StackPanel Spacing="3">
+                        <Button Classes="gis-map-icon-btn" ToolTip.Tip="Hereinzoomen" Click="OnZoomInClick">
+                            <PathIcon Width="13" Height="13" Data="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
+                        </Button>
+                        <Button Classes="gis-map-icon-btn" ToolTip.Tip="Herauszoomen" Click="OnZoomOutClick">
+                            <PathIcon Width="13" Height="13" Data="M19,13H5V11H19V13Z" />
+                        </Button>
+                        <Border Height="1" Background="{DynamicResource KcBorderSubtle}" Margin="4,2" />
+                        <Button Classes="gis-map-icon-btn" ToolTip.Tip="Auf Polygon zentrieren" Click="OnRecenterClick">
+                            <PathIcon Width="13" Height="13" Data="M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z" />
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Unten Rechts: Floating Routen-Auswertung -->
+                <Border x:Name="RouteSummaryCard"
+                        IsVisible="False"
+                        Background="{DynamicResource KcSurfaceGlassStrong}"
+                        BorderBrush="{DynamicResource KcBorderStrong}"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="14,12"
+                        Width="290"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,12,12"
+                        BoxShadow="{DynamicResource KcShadowFloating}">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="ANFAHRTS-ANALYSE"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       LetterSpacing="0.9"
+                                       Foreground="{DynamicResource KcAccentBlueLight}"
+                                       VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Classes="titlebar-action"
+                                    Width="22" Height="22"
+                                    ToolTip.Tip="Route schließen"
+                                    Click="OnClearRouteClick">
+                                <PathIcon Width="9" Height="9"
+                                          Data="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                            </Button>
+                        </Grid>
+
+                        <TextBlock x:Name="RouteStationLabel"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource KcTextPrimary}"
+                                   TextTrimming="CharacterEllipsis" />
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="RouteTotalTimeText"
+                                       Grid.Column="0"
+                                       Classes="mono"
+                                       Text="5:42 Min."
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource KcTextPrimary}" />
+                            <Border x:Name="RouteHilfsfristBadge"
+                                    Grid.Column="1"
+                                    Classes="gis-status-badge ok"
+                                    BorderThickness="1"
+                                    CornerRadius="999"
+                                    Padding="8,3"
+                                    VerticalAlignment="Center">
+                                <TextBlock x:Name="RouteHilfsfristText"
+                                           Classes="gis-status-text ok"
+                                           Text="≤ 8 Min."
+                                           FontSize="10.5"
+                                           FontWeight="SemiBold" />
+                            </Border>
+                        </Grid>
+
+                        <TextBlock x:Name="RouteDetailText"
+                                   Classes="mono"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource KcTextSecondary}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Unten Links: Koordinaten-, Hilfe- & OSM-Attribution-HUD -->
+                <Border Background="{DynamicResource KcSurfaceGlassStrong}"
+                        BorderBrush="{DynamicResource KcBorderPanel}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="10,6"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Bottom"
+                        Margin="12,0,0,12"
+                        IsHitTestVisible="False">
+                    <StackPanel Spacing="2">
+                        <TextBlock x:Name="CoordsHudText"
+                                   Classes="mono"
+                                   Text="52,52000° N · 13,40500° O · Z 12,0"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource KcTextPrimary}" />
+                        <TextBlock x:Name="ModeHintText"
+                                   Text="Ziehen: Karte bewegen · Punkte ziehen · Rechtsklick: Punkt löschen · © OpenStreetMap"
+                                   FontSize="10.5"
+                                   Foreground="{DynamicResource KcTextMuted}" />
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</UserControl>

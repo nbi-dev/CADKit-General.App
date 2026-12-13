@@ -27,9 +27,10 @@
                     <SolidColorBrush x:Key="KcBgCanvasMica" Color="#DE090B0E" />
                     <SolidColorBrush x:Key="KcBgElevated" Color="#0E1117" />
                     <SolidColorBrush x:Key="KcSurfaceGlass" Color="#CC11151E" />
-                    <SolidColorBrush x:Key="KcSurfaceGlassStrong" Color="#E0151A25" />
+                    <SolidColorBrush x:Key="KcSurfaceGlassStrong" Color="#EB131822" />
                     <SolidColorBrush x:Key="KcSurfaceTile" Color="#D6161B25" />
                     <SolidColorBrush x:Key="KcSurfaceTileHover" Color="#E61C2230" />
+                    <SolidColorBrush x:Key="KcSurfaceInput" Color="#E012161F" />
                     <SolidColorBrush x:Key="KcSurfaceSegmented" Color="#B811151D" />
                     <SolidColorBrush x:Key="KcSurfaceMuted" Color="#10FFFFFF" />
 
@@ -37,6 +38,7 @@
                     <SolidColorBrush x:Key="KcBorderSubtle" Color="#10FFFFFF" />
                     <SolidColorBrush x:Key="KcBorderPanel" Color="#17FFFFFF" />
                     <SolidColorBrush x:Key="KcBorderStrong" Color="#26FFFFFF" />
+                    <SolidColorBrush x:Key="KcBorderFocus" Color="#A62563EB" />
 
                     <!-- Typografie -->
                     <SolidColorBrush x:Key="KcTextPrimary" Color="#F8FAFC" />
@@ -51,7 +53,7 @@
                     <SolidColorBrush x:Key="KcBtnSecondaryHover" Color="#E81E2534" />
                     <SolidColorBrush x:Key="KcBtnSecondaryText" Color="#F1F5F9" />
 
-                    <!-- Akzent (Blau -> leicht helleres Blau) -->
+                    <!-- Akzent -->
                     <SolidColorBrush x:Key="KcAccentBlue" Color="#2563EB" />
                     <SolidColorBrush x:Key="KcAccentBlueLight" Color="#60A5FA" />
                     <SolidColorBrush x:Key="KcAccentBlueSoft" Color="#242563EB" />
@@ -67,6 +69,8 @@
                     <SolidColorBrush x:Key="KcStatusWarnBg" Color="#1FF59E0B" />
                     <SolidColorBrush x:Key="KcStatusWarnBorder" Color="#47F59E0B" />
                     <SolidColorBrush x:Key="KcStatusDanger" Color="#EF4444" />
+                    <SolidColorBrush x:Key="KcStatusDangerBg" Color="#1FEF4444" />
+                    <SolidColorBrush x:Key="KcStatusDangerBorder" Color="#47EF4444" />
                     <SolidColorBrush x:Key="KcStatusInfo" Color="#818CF8" />
                     <SolidColorBrush x:Key="KcStatusInfoBg" Color="#226366F1" />
                     <SolidColorBrush x:Key="KcStatusInfoBorder" Color="#4A818CF8" />
@@ -84,7 +88,7 @@
                         <GradientStop Offset="1" Color="#0011141B" />
                     </LinearGradientBrush>
 
-                    <!-- Dezente Light-Turbulence / Flow Orbs (#2563EB <-> #3B82F6 / #60A5FA) -->
+                    <!-- Dezente Light-Turbulence / Flow Orbs -->
                     <RadialGradientBrush x:Key="KcFlowOrb1" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
                         <GradientStop Offset="0" Color="#2E2563EB" />
                         <GradientStop Offset="0.55" Color="#142563EB" />
@@ -116,9 +120,10 @@
                     <SolidColorBrush x:Key="KcBgCanvasMica" Color="#E0F4F5F7" />
                     <SolidColorBrush x:Key="KcBgElevated" Color="#FFFFFF" />
                     <SolidColorBrush x:Key="KcSurfaceGlass" Color="#DBFFFFFF" />
-                    <SolidColorBrush x:Key="KcSurfaceGlassStrong" Color="#F0FFFFFF" />
+                    <SolidColorBrush x:Key="KcSurfaceGlassStrong" Color="#F2FFFFFF" />
                     <SolidColorBrush x:Key="KcSurfaceTile" Color="#E3FFFFFF" />
                     <SolidColorBrush x:Key="KcSurfaceTileHover" Color="#F5FFFFFF" />
+                    <SolidColorBrush x:Key="KcSurfaceInput" Color="#F5FFFFFF" />
                     <SolidColorBrush x:Key="KcSurfaceSegmented" Color="#D6EEF2F6" />
                     <SolidColorBrush x:Key="KcSurfaceMuted" Color="#0D0F172A" />
 
@@ -126,6 +131,7 @@
                     <SolidColorBrush x:Key="KcBorderSubtle" Color="#E6E9EF" />
                     <SolidColorBrush x:Key="KcBorderPanel" Color="#DCE1E9" />
                     <SolidColorBrush x:Key="KcBorderStrong" Color="#C4CDD9" />
+                    <SolidColorBrush x:Key="KcBorderFocus" Color="#8C2563EB" />
 
                     <!-- Typografie -->
                     <SolidColorBrush x:Key="KcTextPrimary" Color="#0F172A" />
@@ -156,6 +162,8 @@
                     <SolidColorBrush x:Key="KcStatusWarnBg" Color="#1FF59E0B" />
                     <SolidColorBrush x:Key="KcStatusWarnBorder" Color="#40D97706" />
                     <SolidColorBrush x:Key="KcStatusDanger" Color="#DC2626" />
+                    <SolidColorBrush x:Key="KcStatusDangerBg" Color="#1AEF4444" />
+                    <SolidColorBrush x:Key="KcStatusDangerBorder" Color="#3DDC2626" />
                     <SolidColorBrush x:Key="KcStatusInfo" Color="#4F46E5" />
                     <SolidColorBrush x:Key="KcStatusInfoBg" Color="#1A6366F1" />
                     <SolidColorBrush x:Key="KcStatusInfoBorder" Color="#3D6366F1" />
@@ -212,6 +220,50 @@
 
         <Style Selector="TextBlock.mono">
             <Setter Property="FontFamily" Value="{StaticResource KcFontMono}" />
+        </Style>
+
+        <Style Selector="TextBlock.kc-primary">
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+        <Style Selector="TextBlock.kc-secondary">
+            <Setter Property="Foreground" Value="{DynamicResource KcTextSecondary}" />
+        </Style>
+        <Style Selector="TextBlock.kc-muted">
+            <Setter Property="Foreground" Value="{DynamicResource KcTextMuted}" />
+        </Style>
+
+        <!-- Semantische Status-Klassen (ok / warn / danger, Theme-sicher) -->
+        <Style Selector="Border.gis-status-badge.ok">
+            <Setter Property="Background" Value="{DynamicResource KcStatusOkBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcStatusOkBorder}" />
+        </Style>
+        <Style Selector="Border.gis-status-badge.warn">
+            <Setter Property="Background" Value="{DynamicResource KcStatusWarnBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcStatusWarnBorder}" />
+        </Style>
+        <Style Selector="Border.gis-status-badge.danger">
+            <Setter Property="Background" Value="{DynamicResource KcStatusDangerBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcStatusDangerBorder}" />
+        </Style>
+
+        <Style Selector="TextBlock.gis-status-text.ok">
+            <Setter Property="Foreground" Value="{DynamicResource KcStatusOk}" />
+        </Style>
+        <Style Selector="TextBlock.gis-status-text.warn">
+            <Setter Property="Foreground" Value="{DynamicResource KcStatusWarn}" />
+        </Style>
+        <Style Selector="TextBlock.gis-status-text.danger">
+            <Setter Property="Foreground" Value="{DynamicResource KcStatusDanger}" />
+        </Style>
+
+        <Style Selector="Border.gis-progress-fill.ok">
+            <Setter Property="Background" Value="{DynamicResource KcStatusOk}" />
+        </Style>
+        <Style Selector="Border.gis-progress-fill.warn">
+            <Setter Property="Background" Value="{DynamicResource KcStatusWarn}" />
+        </Style>
+        <Style Selector="Border.gis-progress-fill.danger">
+            <Setter Property="Background" Value="{DynamicResource KcStatusDanger}" />
         </Style>
 
         <!-- Langsame, organische Light-Turbulence / Flow Animationen -->
@@ -343,7 +395,7 @@
             <Setter Property="RenderTransform" Value="translate(-16px, 0px)" />
         </Style>
 
-        <!-- Rescue Operator Start-Button oben in der Sidebar -->
+        <!-- Rescue Operator Start-Button -->
         <Style Selector="Button.launch-btn">
             <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -360,6 +412,7 @@
             <Setter Property="Transitions">
                 <Transitions>
                     <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.215" Easing="CubicEaseOut" />
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.215" />
                 </Transitions>
             </Setter>
         </Style>
@@ -379,6 +432,15 @@
             <Setter Property="BorderBrush" Value="{DynamicResource KcAccentBlueLight}" />
             <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
         </Style>
+        <Style Selector="Button.launch-btn:disabled">
+            <Setter Property="Opacity" Value="0.58" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+        <Style Selector="Button.launch-btn:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTile}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderPanel}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextMuted}" />
+        </Style>
 
         <Style Selector="Button.launch-btn.running">
             <Setter Property="Foreground" Value="{DynamicResource KcStatusOk}" />
@@ -394,7 +456,153 @@
             <Setter Property="Foreground" Value="{DynamicResource KcStatusOk}" />
         </Style>
 
-        <!-- Floating Panel & Card Wrapper (weiche Kanten, Schatten & Glow) -->
+        <!-- Eingabefelder & GIS Controls -->
+        <Style Selector="TextBox.kc-input">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceInput}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderPanel}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+            <Setter Property="MinHeight" Value="32" />
+        </Style>
+
+        <Style Selector="Button.gis-action-btn">
+            <Setter Property="Background" Value="{DynamicResource KcBtnSecondaryBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderPanel}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.gis-action-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcBtnSecondaryHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderStrong}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+
+        <Style Selector="Button.gis-accent-btn">
+            <Setter Property="Background" Value="{DynamicResource KcAccentBlueSoft}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcAccentBlueBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource KcAccentBlueLight}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.gis-accent-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcAccentBlueSoftHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcAccentBlueLight}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+
+        <Style Selector="Button.gis-stage-btn">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceSegmented}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextSecondary}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.gis-stage-btn.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcNavActiveBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcNavActiveBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcNavActiveText}" />
+        </Style>
+
+        <Style Selector="Button.gis-pill">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceSegmented}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextSecondary}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.gis-pill.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcNavActiveBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcNavActiveBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcNavActiveText}" />
+        </Style>
+
+        <Style Selector="Button.gis-tool-btn">
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextSecondary}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.gis-tool-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceMuted}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+        <Style Selector="Button.gis-tool-btn.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcNavActiveBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcNavActiveBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcNavActiveText}" />
+        </Style>
+
+        <Style Selector="Button.gis-map-icon-btn">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextSecondary}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.gis-map-icon-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceMuted}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+
+        <Style Selector="Button.gis-station-item">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="9,7" />
+            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTile}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.gis-station-item:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTileHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderStrong}" />
+        </Style>
+        <Style Selector="Button.gis-station-item.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcNavActiveBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcNavActiveBorder}" />
+        </Style>
+
+        <!-- Floating Panel & Card Wrapper -->
         <Style Selector="Border.kc-panel">
             <Setter Property="Background" Value="{DynamicResource KcSurfaceGlass}" />
             <Setter Property="BorderBrush" Value="{DynamicResource KcBorderPanel}" />
@@ -543,7 +751,7 @@
             <Setter Property="Foreground" Value="#FFFFFF" />
         </Style>
 
-        <!-- Kompakte 32px Titelleisten-Aktionen (Sidebar-Toggle, Theme & Reload) -->
+        <!-- Kompakte 32px Titelleisten-Aktionen -->
         <Style Selector="Button.titlebar-action">
             <Setter Property="Width" Value="28" />
             <Setter Property="Height" Value="24" />

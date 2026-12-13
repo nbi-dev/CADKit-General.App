@@ -1,11 +1,12 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:modules="using:CADKit.Desktop.Views.Modules"
         x:Class="CADKit.Desktop.Views.MainWindow"
         Title="CADKit"
-        Width="1320"
-        Height="840"
-        MinWidth="980"
-        MinHeight="620"
+        Width="1360"
+        Height="860"
+        MinWidth="1020"
+        MinHeight="640"
         WindowStartupLocation="CenterScreen"
         TransparencyLevelHint="Mica, AcrylicBlur, Blur, None"
         Background="Transparent"
@@ -147,31 +148,62 @@
                             Classes="floating-sidebar">
 
                         <DockPanel>
-                            <!-- Rescue Operator Launcher direkt oben über der Übersicht -->
+                            <!-- Rescue Operator Launcher (nur entsperrt wenn Server erreichbar) -->
                             <Border DockPanel.Dock="Top" Padding="10,12,10,4">
-                                <Button x:Name="RescueOperatorButton"
-                                        Classes="launch-btn"
-                                        ToolTip.Tip="Rescue Operator in eigenem App-Fenster öffnen"
-                                        Click="OnLaunchRescueOperatorClick">
-                                    <StackPanel Orientation="Horizontal" Spacing="9">
-                                        <PathIcon x:Name="RescueOperatorPlayIcon"
-                                                  Width="13"
-                                                  Height="13"
-                                                  Foreground="{DynamicResource KcAccentBlueLight}"
-                                                  Data="M8,5.14V19.14L19,12.14L8,5.14Z" />
-                                        <Border x:Name="RescueOperatorRunningDot"
+                                <StackPanel Spacing="4">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Button x:Name="RescueOperatorButton"
+                                                Grid.Column="0"
+                                                Classes="launch-btn"
+                                                IsEnabled="False"
+                                                ToolTip.Tip="Prüfe Verbindung zu game.rescue-operator.com..."
+                                                Click="OnLaunchRescueOperatorClick">
+                                            <StackPanel Orientation="Horizontal" Spacing="9">
+                                                <PathIcon x:Name="RescueOperatorPlayIcon"
+                                                          IsVisible="False"
+                                                          Width="13"
+                                                          Height="13"
+                                                          Foreground="{DynamicResource KcAccentBlueLight}"
+                                                          Data="M8,5.14V19.14L19,12.14L8,5.14Z" />
+                                                <PathIcon x:Name="RescueOperatorLockIcon"
+                                                          Width="12"
+                                                          Height="12"
+                                                          Foreground="{DynamicResource KcTextMuted}"
+                                                          Data="M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" />
+                                                <Border x:Name="RescueOperatorRunningDot"
+                                                        IsVisible="False"
+                                                        Width="8"
+                                                        Height="8"
+                                                        CornerRadius="999"
+                                                        Background="{DynamicResource KcStatusOk}"
+                                                        VerticalAlignment="Center"
+                                                        Margin="2,0,3,0" />
+                                                <TextBlock x:Name="RescueOperatorButtonText"
+                                                           Text="Prüfe Server..."
+                                                           VerticalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </Button>
+
+                                        <Button x:Name="RecheckServerButton"
+                                                Grid.Column="1"
                                                 IsVisible="False"
-                                                Width="8"
-                                                Height="8"
-                                                CornerRadius="999"
-                                                Background="{DynamicResource KcStatusOk}"
-                                                VerticalAlignment="Center"
-                                                Margin="2,0,3,0" />
-                                        <TextBlock x:Name="RescueOperatorButtonText"
-                                                   Text="Rescue Operator starten"
-                                                   VerticalAlignment="Center" />
-                                    </StackPanel>
-                                </Button>
+                                                Classes="gis-map-icon-btn"
+                                                Margin="4,0,0,0"
+                                                ToolTip.Tip="Verbindung zu Rescue Operator erneut prüfen"
+                                                Click="OnRecheckServerClick">
+                                            <PathIcon Width="13" Height="13"
+                                                      Data="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z" />
+                                        </Button>
+                                    </Grid>
+
+                                    <TextBlock x:Name="RescueOperatorStatusHint"
+                                               IsVisible="False"
+                                               FontSize="10.5"
+                                               Foreground="{DynamicResource KcTextMuted}"
+                                               Margin="4,0,4,0"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
                             </Border>
 
                             <ScrollViewer Padding="10,6,10,12">
@@ -255,7 +287,6 @@
                         <ScrollViewer x:Name="OverviewView" Padding="28,24,28,28">
                             <StackPanel MaxWidth="1040" HorizontalAlignment="Stretch" Spacing="22">
 
-                                <!-- Aufgeräumter Hub-Header -->
                                 <StackPanel Spacing="6">
                                     <TextBlock Text="CADKit Hub"
                                                FontSize="26"
@@ -268,7 +299,7 @@
                                                TextWrapping="Wrap" />
                                 </StackPanel>
 
-                                <!-- Hero Bento Grid (Floating Cards mit Schatten & Glow) -->
+                                <!-- Hero Bento Grid -->
                                 <Grid ColumnDefinitions="*,16,*">
 
                                     <!-- Hero Card 1: GIS-Karte -->
@@ -292,17 +323,17 @@
                                                                       Data="M15,19L9,16.89V5L15,7.11M20.5,3C20.44,3 20.39,3 20.34,3L15,5.1L9,3L3.36,4.9C3.15,4.97 3,5.15 3,5.38V20.5A0.5,0.5 0 0,0 3.5,21C3.55,21 3.61,21 3.66,20.97L9,18.9L15,21L20.64,19.1C20.85,19 21,18.85 21,18.62V3.5A0.5,0.5 0 0,0 20.5,3Z" />
                                                         </Border>
                                                         <Border Grid.Column="2"
-                                                                Background="{DynamicResource KcAccentBlueSoft}"
-                                                                BorderBrush="{DynamicResource KcAccentBlueBorder}"
+                                                                Background="{DynamicResource KcStatusOkBg}"
+                                                                BorderBrush="{DynamicResource KcStatusOkBorder}"
                                                                 BorderThickness="1"
                                                                 CornerRadius="{StaticResource KcRadiusPill}"
                                                                 Padding="9,3"
                                                                 VerticalAlignment="Center">
-                                                            <TextBlock Text="GIS · SEKTOREN"
+                                                            <TextBlock Text="NATIV AKTIV"
                                                                        FontSize="10"
                                                                        FontWeight="SemiBold"
                                                                        LetterSpacing="0.7"
-                                                                       Foreground="{DynamicResource KcAccentBlueLight}" />
+                                                                       Foreground="{DynamicResource KcStatusOk}" />
                                                         </Border>
                                                     </Grid>
 
@@ -311,7 +342,7 @@
                                                                    FontSize="18"
                                                                    FontWeight="SemiBold"
                                                                    Foreground="{DynamicResource KcTextPrimary}" />
-                                                        <TextBlock Text="Standorte, Ausrückebereiche, Polygone und Einsatztaktik direkt auf nativer Kartenfläche planen."
+                                                        <TextBlock Text="Standorte, Ausrückebereiche, Polygone, Isochronen und Anfahrtsrouten auf nativer Skia-Kartenfläche."
                                                                    FontSize="13"
                                                                    Foreground="{DynamicResource KcTextSecondary}"
                                                                    TextWrapping="Wrap" />
@@ -452,7 +483,10 @@
                             </StackPanel>
                         </ScrollViewer>
 
-                        <!-- ANSICHT 2: Floating Modul-Hülle -->
+                        <!-- ANSICHT 2: 100 % Native GIS-Karte -->
+                        <modules:GisMapView x:Name="GisMapModuleView" IsVisible="False" />
+
+                        <!-- ANSICHT 3: Floating Modul-Hülle für weitere Module -->
                         <ScrollViewer x:Name="ModuleView" IsVisible="False" Padding="28,24,28,28">
                             <StackPanel MaxWidth="1040" HorizontalAlignment="Stretch" Spacing="20">
 
