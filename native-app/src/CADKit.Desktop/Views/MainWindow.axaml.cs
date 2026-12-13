@@ -310,12 +310,13 @@ public partial class MainWindow : Window
         }
     }
 
-private void ApplyModuleContent(string key)
+    private void ApplyModuleContent(string key)
     {
         OverviewView.IsVisible = false;
         GisMapModuleView.IsVisible = false;
         CalcModuleView.IsVisible = false;
         NotrufModuleView.IsVisible = false;
+        BestandModuleView.IsVisible = false;
         ModuleView.IsVisible = false;
 
         if (string.Equals(key, "overview", StringComparison.OrdinalIgnoreCase))
@@ -343,13 +344,14 @@ private void ApplyModuleContent(string key)
             return;
         }
 
+        if (string.Equals(key, "bestand", StringComparison.OrdinalIgnoreCase))
+        {
+            BestandModuleView.IsVisible = true;
+            return;
+        }
+
         var (badge, title, description, status) = key switch
         {
-            "bestand" => (
-                "PLANUNG · FUHRPARK",
-                "Bestandsplaner",
-                "Übersicht und Strukturierung aller Wachen, Fahrzeuge und Importdaten.",
-                "Nächster Schritt für dieses Modul: Lokaler Import, Parser und tabellarische Fahrzeugverwaltung."),
             "wachplaner" => (
                 "PLANUNG · WACHEN",
                 "Wachplaner",

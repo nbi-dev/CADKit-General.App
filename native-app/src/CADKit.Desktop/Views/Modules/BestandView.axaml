@@ -1,0 +1,690 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CADKit.Desktop.Views.Modules.BestandView">
+
+    <UserControl.Styles>
+        <Style Selector="Button.slot-card-btn">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTile}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.slot-card-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTileHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderStrong}" />
+        </Style>
+        <Style Selector="Button.slot-card-btn.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcNavActiveBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcNavActiveBorder}" />
+        </Style>
+
+        <Style Selector="Border.bestand-kpi">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTile}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,12" />
+        </Style>
+
+        <Style Selector="Button.bestand-danger-btn">
+            <Setter Property="Background" Value="{DynamicResource KcStatusDangerBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcStatusDangerBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource KcStatusDanger}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.bestand-danger-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcStatusDanger}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcStatusDanger}" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <Style Selector="Button.bestand-chip">
+            <Setter Property="Padding" Value="9,5" />
+            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceSegmented}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextSecondary}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.bestand-chip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTileHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderStrong}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+        <Style Selector="Button.bestand-chip.active /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcNavActiveBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcNavActiveBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcNavActiveText}" />
+        </Style>
+
+        <Style Selector="Button.bestand-station-header">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="14,11" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.bestand-station-header:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceMuted}" />
+        </Style>
+
+        <Style Selector="TextBox.kc-textarea">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceInput}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderPanel}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontFamily" Value="{StaticResource KcFontMono}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+            <Setter Property="AcceptsReturn" Value="True" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalContentAlignment" Value="Top" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+
+        <!-- Hauptinhalt (scrollbar) -->
+        <ScrollViewer Padding="24,18,24,28">
+            <StackPanel MaxWidth="1120" HorizontalAlignment="Stretch" Spacing="16">
+
+                <!-- Kopfzeile + Workspace Backup Export/Import -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="4">
+                        <TextBlock Text="PLANUNG · FUHRPARK &amp; 5-SLOT-WORKSPACE"
+                                   FontSize="10.5"
+                                   FontWeight="SemiBold"
+                                   LetterSpacing="1"
+                                   Foreground="{DynamicResource KcAccentBlueLight}" />
+                        <TextBlock Text="Bestandsplaner"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource KcTextPrimary}" />
+                        <TextBlock Text="Importiere deinen Wachen- und Fahrzeugbestand aus Rescue Operator (Strg+A / Strg+C) oder pflege bis zu 5 Leitstellen 100 % lokal."
+                                   FontSize="13"
+                                   Foreground="{DynamicResource KcTextSecondary}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                        <Button Classes="gis-action-btn"
+                                ToolTip.Tip="Alle 5 Slots als CADKit-Backup (.json) exportieren"
+                                Click="OnExportWorkspaceClick">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <PathIcon Width="12" Height="12" Data="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" />
+                                <TextBlock Text="Backup Export" FontSize="11.5" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="gis-action-btn"
+                                ToolTip.Tip="CADKit-Backup (.json) lokal wiederherstellen"
+                                Click="OnImportWorkspaceClick">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <PathIcon Width="12" Height="12" Data="M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z" />
+                                <TextBlock Text="Backup Import" FontSize="11.5" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- 5-Slot-Auswahlleiste -->
+                <UniformGrid x:Name="SlotBarGrid" Columns="5" Rows="1" />
+
+                <!-- Hinweis-Banner (Feedback / Validierung) -->
+                <Border x:Name="NoticeBanner"
+                        IsVisible="False"
+                        Classes="gis-status-badge ok"
+                        BorderThickness="1"
+                        CornerRadius="11"
+                        Padding="14,9">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock x:Name="NoticeBannerText"
+                                   Grid.Column="0"
+                                   Classes="gis-status-text ok"
+                                   FontSize="12.5"
+                                   FontWeight="Medium"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center" />
+                        <Button Grid.Column="1"
+                                Classes="titlebar-action"
+                                Width="22" Height="22"
+                                Click="OnDismissNoticeClick">
+                            <PathIcon Width="9" Height="9" Data="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- ============================================================ -->
+                <!-- ANSICHT A: 2-SCHRITTE-IMPORT-WIZARD                          -->
+                <!-- ============================================================ -->
+                <Border x:Name="ImportWizardPanel" Classes="kc-panel" Padding="20">
+                    <StackPanel Spacing="16">
+
+                        <!-- Wizard-Kopf & Schritte -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="WizardStep1Tab"
+                                        Classes="gis-pill active"
+                                        Width="185"
+                                        Content="1 · Wachen-Tab einfügen"
+                                        Click="OnWizardStep1TabClick" />
+                                <Button x:Name="WizardStep2Tab"
+                                        Classes="gis-pill"
+                                        Width="195"
+                                        Content="2 · Fahrzeuge-Tab einfügen"
+                                        Click="OnWizardStep2TabClick" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="CancelImportButton"
+                                        IsVisible="False"
+                                        Classes="gis-action-btn"
+                                        Content="← Zurück zum Bestand"
+                                        Click="OnCancelImportClick" />
+                                <Button Classes="gis-action-btn"
+                                        Content="Manuell starten"
+                                        ToolTip.Tip="Leere Leitstelle anlegen und Wachen/Fahrzeuge einzeln eintragen"
+                                        Click="OnStartManualSlotClick" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- SCHRITT 1: WACHEN -->
+                        <StackPanel x:Name="WizardStep1Container" Spacing="12">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="Schritt 1: Wachen-Übersicht aus Rescue Operator kopieren"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource KcTextPrimary}" />
+                                <TextBlock Text="Öffne im Spiel den Tab „Wachen“, markiere die Seite mit Strg+A, kopiere mit Strg+C und füge den Text hier ein."
+                                           FontSize="12.5"
+                                           Foreground="{DynamicResource KcTextSecondary}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <TextBox x:Name="RawStationsBox"
+                                     Classes="kc-textarea"
+                                     Height="220"
+                                     PlaceholderText="Hier den kopierten Inhalt des Wachen-Tabs einfügen (z. B. Dein Geld, Tägl. Kosten, Wachen (6), Feuer- und Rettungswache Beckum / Level 4 ...)"
+                                     TextChanged="OnRawStationsTextChanged" />
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock x:Name="StationsPreviewText"
+                                           Grid.Column="0"
+                                           Text="Noch kein Text eingefügt."
+                                           FontSize="12"
+                                           Foreground="{DynamicResource KcTextMuted}"
+                                           VerticalAlignment="Center"
+                                           TextWrapping="Wrap" />
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                    <Button Classes="gis-action-btn"
+                                            Content="Nur Wachen auswerten"
+                                            Click="OnEvaluateStationsOnlyClick" />
+                                    <Button Classes="gis-accent-btn"
+                                            Content="Weiter zu Schritt 2 (Fahrzeuge) →"
+                                            Click="OnWizardStep2TabClick" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- SCHRITT 2: FAHRZEUGE -->
+                        <StackPanel x:Name="WizardStep2Container" IsVisible="False" Spacing="12">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="Schritt 2: Fahrzeug-Übersicht aus Rescue Operator kopieren"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource KcTextPrimary}" />
+                                <TextBlock Text="Öffne im Spiel den Tab „Fahrzeuge“, kopiere den Inhalt (Strg+A, Strg+C) und füge ihn hier ein. Alle Fahrzeuge werden lokal zugeordnet und klassifiziert."
+                                           FontSize="12.5"
+                                           Foreground="{DynamicResource KcTextSecondary}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <TextBox x:Name="RawVehiclesBox"
+                                     Classes="kc-textarea"
+                                     Height="220"
+                                     PlaceholderText="Hier den kopierten Inhalt des Fahrzeuge-Tabs einfügen (z. B. Fahrzeuge (12/14 verfügbar), Wachenname, FMS-Status 2, Florian Beckum 1 HLF20 1 ...)"
+                                     TextChanged="OnRawVehiclesTextChanged" />
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock x:Name="VehiclesPreviewText"
+                                           Grid.Column="0"
+                                           Text="Füge den Fahrzeug-Text ein oder werte nur Schritt 1 aus."
+                                           FontSize="12"
+                                           Foreground="{DynamicResource KcTextMuted}"
+                                           VerticalAlignment="Center"
+                                           TextWrapping="Wrap" />
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                    <Button Classes="gis-action-btn"
+                                            Content="← Schritt 1"
+                                            Click="OnWizardStep1TabClick" />
+                                    <Button Classes="gis-accent-btn"
+                                            Content="Lokal auswerten &amp; im Slot speichern"
+                                            Click="OnRunLocalEvaluationClick" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+
+                    </StackPanel>
+                </Border>
+
+                <!-- ============================================================ -->
+                <!-- ANSICHT B: BESTANDS-DASHBOARD                                -->
+                <!-- ============================================================ -->
+                <StackPanel x:Name="DashboardPanel" IsVisible="False" Spacing="16">
+
+                    <!-- Aktiver Slot: Name, Umbenennen & Aktionen -->
+                    <Border Classes="kc-panel" Padding="18,14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                                <StackPanel x:Name="SlotTitleDisplayRow" Orientation="Horizontal" Spacing="8">
+                                    <TextBlock x:Name="ActiveSlotNameText"
+                                               Text="Leitstelle Beckum"
+                                               FontSize="19"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource KcTextPrimary}"
+                                               VerticalAlignment="Center" />
+                                    <Button Classes="gis-action-btn"
+                                            Padding="8,3"
+                                            FontSize="11"
+                                            Content="Umbenennen"
+                                            Click="OnStartRenameSlotClick" />
+                                    <Button x:Name="ResetSlotNameButton"
+                                            IsVisible="False"
+                                            Classes="gis-action-btn"
+                                            Padding="8,3"
+                                            FontSize="11"
+                                            Content="Auto-Name"
+                                            ToolTip.Tip="Auf automatisch erkannten Leitstellennamen zurücksetzen"
+                                            Click="OnResetSlotNameClick" />
+                                </StackPanel>
+
+                                <StackPanel x:Name="SlotRenameEditRow" IsVisible="False" Orientation="Horizontal" Spacing="6">
+                                    <TextBox x:Name="SlotRenameBox"
+                                             Classes="kc-input"
+                                             Width="260"
+                                             PlaceholderText="Leitstellenname..."
+                                             KeyDown="OnSlotRenameKeyDown" />
+                                    <Button Classes="gis-accent-btn" Content="Speichern" Click="OnCommitRenameSlotClick" />
+                                    <Button Classes="gis-action-btn" Content="Abbrechen" Click="OnCancelRenameSlotClick" />
+                                </StackPanel>
+
+                                <TextBlock x:Name="ActiveSlotMetaText"
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource KcTextMuted}" />
+                            </StackPanel>
+
+                            <WrapPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Classes="gis-accent-btn" Content="+ Wache" Margin="0,0,6,0" Click="OnOpenAddStationClick" />
+                                <Button Classes="gis-accent-btn" Content="+ Fahrzeug" Margin="0,0,6,0" Click="OnOpenAddVehicleClick" />
+                                <Button Classes="gis-action-btn" Content="Basisdaten" Margin="0,0,6,0" Click="OnOpenBaseDataClick" />
+                                <Button Classes="gis-action-btn" Content="Neu importieren" Margin="0,0,6,0" Click="OnOpenReimportClick" />
+                                <Button Classes="bestand-danger-btn" Content="Slot leeren" Click="OnRequestClearSlotClick" />
+                            </WrapPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- 4 DIN-5008 KPI-Kacheln -->
+                    <UniformGrid Columns="4" Rows="1">
+                        <Border Classes="bestand-kpi" Margin="0,0,6,0">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="KONTOSTAND" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                           Foreground="{DynamicResource KcTextMuted}" />
+                                <TextBlock x:Name="KpiMoneyText" Classes="mono" Text="–"
+                                           FontSize="18" FontWeight="Bold" Foreground="{DynamicResource KcTextPrimary}" />
+                                <TextBlock x:Name="KpiLevelText" Text="Leitstellen-Level: –"
+                                           FontSize="11" Foreground="{DynamicResource KcTextMuted}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="bestand-kpi" Margin="3,0">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="TÄGL. KOSTEN" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                           Foreground="{DynamicResource KcTextMuted}" />
+                                <TextBlock x:Name="KpiCostsText" Classes="mono" Text="–"
+                                           FontSize="18" FontWeight="Bold" Foreground="{DynamicResource KcTextPrimary}" />
+                                <TextBlock Text="Laufender Fix-Unterhalt"
+                                           FontSize="11" Foreground="{DynamicResource KcTextMuted}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="bestand-kpi" Margin="3,0">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="WACHEN GESAMT" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                           Foreground="{DynamicResource KcTextMuted}" />
+                                <TextBlock x:Name="KpiStationsText" Classes="mono" Text="0"
+                                           FontSize="18" FontWeight="Bold" Foreground="{DynamicResource KcTextPrimary}" />
+                                <TextBlock x:Name="KpiStationsBreakdownText" Text="FW 0 · RD 0 · POL 0"
+                                           FontSize="11" Foreground="{DynamicResource KcTextMuted}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="bestand-kpi" Margin="6,0,0,0">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="EINSATZBEREITSCHAFT" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                           Foreground="{DynamicResource KcTextMuted}" />
+                                <TextBlock x:Name="KpiVehiclesText" Classes="mono" Text="0 / 0"
+                                           FontSize="18" FontWeight="Bold" Foreground="{DynamicResource KcStatusOk}" />
+                                <TextBlock x:Name="KpiReadinessText" Text="0,0 % verfügbar"
+                                           FontSize="11" Foreground="{DynamicResource KcTextMuted}" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- Filter- & Suchleiste -->
+                    <Border Classes="kc-panel" Padding="14,11">
+                        <Grid ColumnDefinitions="Auto,12,*,12,Auto">
+                            <StackPanel x:Name="OrgFilterStack" Grid.Column="0" Orientation="Horizontal" Spacing="4">
+                                <Button Classes="gis-pill active" Padding="10,0" Tag="all" Content="Alle" Click="OnOrgFilterClick" />
+                                <Button Classes="gis-pill" Padding="10,0" Tag="fw" Content="FW" Click="OnOrgFilterClick" />
+                                <Button Classes="gis-pill" Padding="10,0" Tag="rd" Content="RD" Click="OnOrgFilterClick" />
+                                <Button Classes="gis-pill" Padding="10,0" Tag="pol" Content="POL" Click="OnOrgFilterClick" />
+                                <Button Classes="gis-pill" Padding="10,0" Tag="klinik" Content="Klinik" Click="OnOrgFilterClick" />
+                                <Button x:Name="OrgFilterSonstigeBtn" IsVisible="False" Classes="gis-pill" Padding="10,0" Tag="sonstige" Content="Sonstige" Click="OnOrgFilterClick" />
+                            </StackPanel>
+
+                            <TextBox x:Name="SearchBox"
+                                     Grid.Column="2"
+                                     Classes="kc-input"
+                                     PlaceholderText="Wache, Funkrufname, Fahrzeugtyp oder Modul suchen..."
+                                     TextChanged="OnSearchTextChanged" />
+
+                            <Button x:Name="ToggleAllStationsButton"
+                                    Grid.Column="4"
+                                    Classes="gis-action-btn"
+                                    Content="Alle aufklappen"
+                                    Click="OnToggleAllStationsClick" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Haupt-Split: Links Wachen & Fahrzeuge (7*), Rechts Typengruppen & FMS-Status (5*) -->
+                    <Grid ColumnDefinitions="7*,16,5*">
+
+                        <!-- Links: Wachenliste -->
+                        <StackPanel Grid.Column="0" Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Grid.Column="0"
+                                           Text="WACHEN &amp; ZUGEORDNETE FAHRZEUGE"
+                                           FontSize="10.5"
+                                           FontWeight="SemiBold"
+                                           LetterSpacing="0.9"
+                                           Foreground="{DynamicResource KcTextMuted}" />
+                                <TextBlock x:Name="FilteredStationsCountText"
+                                           Grid.Column="1"
+                                           Classes="mono"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource KcTextSecondary}" />
+                            </Grid>
+
+                            <StackPanel x:Name="StationsListStack" Spacing="10" />
+                        </StackPanel>
+
+                        <!-- Rechts: Fahrzeugtypen & FMS-Verteilung -->
+                        <StackPanel Grid.Column="2" Spacing="14">
+
+                            <!-- FMS-Status-Verteilung -->
+                            <Border Classes="kc-panel" Padding="16">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="FMS-STATUS-VERTEILUNG"
+                                               FontSize="10.5"
+                                               FontWeight="SemiBold"
+                                               LetterSpacing="0.9"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                    <WrapPanel x:Name="StatusBreakdownWrap" Orientation="Horizontal" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Fahrzeugtypen-Gruppen -->
+                            <Border Classes="kc-panel" Padding="16">
+                                <StackPanel Spacing="10">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Grid.Column="0"
+                                                   Text="FAHRZEUGTYPEN-ÜBERSICHT"
+                                                   FontSize="10.5"
+                                                   FontWeight="SemiBold"
+                                                   LetterSpacing="0.9"
+                                                   Foreground="{DynamicResource KcTextMuted}" />
+                                        <TextBlock x:Name="TypeGroupsCountText"
+                                                   Grid.Column="1"
+                                                   Classes="mono"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource KcTextSecondary}" />
+                                    </Grid>
+                                    <StackPanel x:Name="TypeGroupsStack" Spacing="7" />
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </Grid>
+
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ============================================================ -->
+        <!-- OVERLAY 1: BASISDATEN-EDITOR                                 -->
+        <!-- ============================================================ -->
+        <Border x:Name="BaseDataOverlay"
+                IsVisible="False"
+                Background="#A606090F">
+            <Border Classes="kc-panel"
+                    Width="440"
+                    Padding="22"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    BoxShadow="{DynamicResource KcShadowFloating}">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Basisdaten bearbeiten" FontSize="17" FontWeight="Bold"
+                                   Foreground="{DynamicResource KcTextPrimary}" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Classes="titlebar-action" Click="OnCloseOverlaysClick">
+                            <PathIcon Width="10" Height="10" Data="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                        </Button>
+                    </Grid>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Kontostand (z. B. 125.000 € oder 2,4 Mio €)" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                        <TextBox x:Name="EditMoneyBox" Classes="kc-input" PlaceholderText="z. B. 92.500 €" TextChanged="OnBaseDataPreviewChanged" />
+                        <TextBlock x:Name="EditMoneyPreview" Classes="mono" FontSize="11" Foreground="{DynamicResource KcTextMuted}" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Tägliche Kosten (z. B. 17.500 €)" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                        <TextBox x:Name="EditCostsBox" Classes="kc-input" PlaceholderText="z. B. 17.500 €" TextChanged="OnBaseDataPreviewChanged" />
+                        <TextBlock x:Name="EditCostsPreview" Classes="mono" FontSize="11" Foreground="{DynamicResource KcTextMuted}" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Leitstellen-Level" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                        <TextBox x:Name="EditLevelBox" Classes="kc-input" PlaceholderText="z. B. 5" />
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,Auto,8,Auto" Margin="0,6,0,0">
+                        <Button Grid.Column="1" Classes="gis-action-btn" Content="Abbrechen" Click="OnCloseOverlaysClick" />
+                        <Button Grid.Column="3" Classes="gis-accent-btn" Content="Speichern" Click="OnSaveBaseDataClick" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Border>
+
+        <!-- ============================================================ -->
+        <!-- OVERLAY 2: WACHEN-EDITOR                                     -->
+        <!-- ============================================================ -->
+        <Border x:Name="StationEditorOverlay"
+                IsVisible="False"
+                Background="#A606090F">
+            <Border Classes="kc-panel"
+                    Width="460"
+                    Padding="22"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    BoxShadow="{DynamicResource KcShadowFloating}">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock x:Name="StationModalTitle" Grid.Column="0" Text="Wache anlegen" FontSize="17" FontWeight="Bold"
+                                   Foreground="{DynamicResource KcTextPrimary}" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Classes="titlebar-action" Click="OnCloseOverlaysClick">
+                            <PathIcon Width="10" Height="10" Data="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                        </Button>
+                    </Grid>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Wachenname *" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                        <TextBox x:Name="EditStationNameBox" Classes="kc-input" PlaceholderText="z. B. Feuer- und Rettungswache Beckum" />
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,12,110">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Kategorie" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                            <ComboBox x:Name="EditStationCategoryCombo" HorizontalAlignment="Stretch" SelectionChanged="OnStationCategorySelectionChanged" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="Ausbau-Level" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                            <TextBox x:Name="EditStationLevelBox" Classes="kc-input" PlaceholderText="1" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Organisation" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                        <ComboBox x:Name="EditStationOrgCombo" HorizontalAlignment="Stretch" />
+                    </StackPanel>
+
+                    <TextBlock x:Name="StationModalError" IsVisible="False" FontSize="11.5" Foreground="{DynamicResource KcStatusDanger}" />
+
+                    <Grid ColumnDefinitions="*,Auto,8,Auto" Margin="0,6,0,0">
+                        <Button Grid.Column="1" Classes="gis-action-btn" Content="Abbrechen" Click="OnCloseOverlaysClick" />
+                        <Button Grid.Column="3" Classes="gis-accent-btn" Content="Wache speichern" Click="OnSaveStationClick" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Border>
+
+        <!-- ============================================================ -->
+        <!-- OVERLAY 3: FAHRZEUG-EDITOR                                   -->
+        <!-- ============================================================ -->
+        <Border x:Name="VehicleEditorOverlay"
+                IsVisible="False"
+                Background="#A606090F">
+            <Border Classes="kc-panel"
+                    Width="540"
+                    MaxHeight="740"
+                    Padding="22"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    BoxShadow="{DynamicResource KcShadowFloating}">
+                <ScrollViewer>
+                    <StackPanel Spacing="14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="VehicleModalTitle" Grid.Column="0" Text="Fahrzeug anlegen" FontSize="17" FontWeight="Bold"
+                                       Foreground="{DynamicResource KcTextPrimary}" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" Classes="titlebar-action" Click="OnCloseOverlaysClick">
+                                <PathIcon Width="10" Height="10" Data="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                            </Button>
+                        </Grid>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Funkrufname *" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                            <TextBox x:Name="EditVehicleCallsignBox" Classes="kc-input" PlaceholderText="z. B. Florian Beckum 1 HLF20 1" />
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="Fahrzeugtyp" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                                <ComboBox x:Name="EditVehicleTypeCombo" HorizontalAlignment="Stretch" SelectionChanged="OnVehicleTypeSelectionChanged" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="4">
+                                <TextBlock Text="Organisation" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                                <ComboBox x:Name="EditVehicleOrgCombo" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel x:Name="CustomVehicleTypePanel" IsVisible="False" Spacing="4">
+                            <TextBlock Text="Eigener Fahrzeugtyp *" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                            <TextBox x:Name="EditVehicleCustomTypeBox" Classes="kc-input" PlaceholderText="z. B. TSF-W, WLF-AB-Gefahrgut" />
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*,12,130">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="Zugeordnete Wache" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                                <ComboBox x:Name="EditVehicleStationCombo" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="4">
+                                <TextBlock Text="FMS-Status" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                                <ComboBox x:Name="EditVehicleStatusCombo" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Module -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Module &amp; Beladung (klicken zum Aktivieren)" FontSize="12" Foreground="{DynamicResource KcTextSecondary}" />
+                            <WrapPanel x:Name="VehicleModuleSuggestionsWrap" Orientation="Horizontal" />
+
+                            <Grid ColumnDefinitions="*,8,Auto">
+                                <TextBox x:Name="EditVehicleCustomModuleBox"
+                                         Grid.Column="0"
+                                         Classes="kc-input"
+                                         PlaceholderText="Eigenes Modul hinzufügen..."
+                                         KeyDown="OnCustomModuleKeyDown" />
+                                <Button Grid.Column="2"
+                                        Classes="gis-action-btn"
+                                        Content="+ Hinzufügen"
+                                        Click="OnAddCustomModuleClick" />
+                            </Grid>
+                        </StackPanel>
+
+                        <TextBlock x:Name="VehicleModalError" IsVisible="False" FontSize="11.5" Foreground="{DynamicResource KcStatusDanger}" />
+
+                        <Grid ColumnDefinitions="*,Auto,8,Auto" Margin="0,6,0,0">
+                            <Button Grid.Column="1" Classes="gis-action-btn" Content="Abbrechen" Click="OnCloseOverlaysClick" />
+                            <Button Grid.Column="3" Classes="gis-accent-btn" Content="Fahrzeug speichern" Click="OnSaveVehicleClick" />
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Border>
+
+        <!-- ============================================================ -->
+        <!-- OVERLAY 4: BESTÄTIGUNG (LÖSCHEN / SLOT LEEREN)               -->
+        <!-- ============================================================ -->
+        <Border x:Name="ConfirmOverlay"
+                IsVisible="False"
+                Background="#A606090F">
+            <Border Classes="kc-panel"
+                    Width="420"
+                    Padding="22"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    BoxShadow="{DynamicResource KcShadowFloating}">
+                <StackPanel Spacing="14">
+                    <TextBlock x:Name="ConfirmTitleText" Text="Bestätigen" FontSize="16" FontWeight="Bold"
+                               Foreground="{DynamicResource KcTextPrimary}" />
+                    <TextBlock x:Name="ConfirmMessageText" FontSize="13" Foreground="{DynamicResource KcTextSecondary}"
+                               TextWrapping="Wrap" />
+                    <Grid ColumnDefinitions="*,Auto,8,Auto" Margin="0,4,0,0">
+                        <Button Grid.Column="1" Classes="gis-action-btn" Content="Abbrechen" Click="OnCloseOverlaysClick" />
+                        <Button x:Name="ConfirmActionButton" Grid.Column="3" Classes="bestand-danger-btn" Content="Löschen" Click="OnConfirmActionClick" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Border>
+
+    </Grid>
+</UserControl>
