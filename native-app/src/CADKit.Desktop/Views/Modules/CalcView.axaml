@@ -1,0 +1,630 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CADKit.Desktop.Views.Modules.CalcView">
+
+    <UserControl.Styles>
+        <Style Selector="Slider.kc-slider">
+            <Setter Property="Foreground" Value="{DynamicResource KcAccentBlue}" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
+
+        <Style Selector="Border.calc-kpi">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTile}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,12" />
+        </Style>
+
+        <Style Selector="Button.calc-chip">
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceSegmented}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextSecondary}" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.calc-chip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTileHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderStrong}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcTextPrimary}" />
+        </Style>
+        <Style Selector="Button.calc-chip.equipped /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcNavActiveBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcNavActiveBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcNavActiveText}" />
+        </Style>
+        <Style Selector="Button.calc-chip.equipped.conflict /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcStatusDangerBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcStatusDangerBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource KcStatusDanger}" />
+        </Style>
+
+        <Style Selector="Button.calc-preset-btn">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="CornerRadius" Value="11" />
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTile}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcBorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.calc-preset-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KcSurfaceTileHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KcAccentBlueBorder}" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Padding="24,18,24,28">
+        <StackPanel MaxWidth="1080" HorizontalAlignment="Stretch" Spacing="18">
+
+            <!-- Modul-Header & Segmented Tab Bar -->
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="4">
+                    <TextBlock Text="MINITOOLS · DIN 5008"
+                               FontSize="10.5"
+                               FontWeight="SemiBold"
+                               LetterSpacing="1"
+                               Foreground="{DynamicResource KcAccentBlueLight}" />
+                    <TextBlock Text="Minitools &amp; Rechner"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource KcTextPrimary}" />
+                    <TextBlock Text="Insolvenz-Puffer, Doppelleitungs-Schlauchreichweite und Fahrzeug-Modulslots – 100 % lokal und offline."
+                               FontSize="13"
+                               Foreground="{DynamicResource KcTextSecondary}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <!-- Floating Tab-Umschalter -->
+                <Border Grid.Column="1"
+                        Background="{DynamicResource KcSurfaceGlassStrong}"
+                        BorderBrush="{DynamicResource KcBorderPanel}"
+                        BorderThickness="1"
+                        CornerRadius="999"
+                        Padding="4"
+                        VerticalAlignment="Bottom"
+                        BoxShadow="{DynamicResource KcShadowCard}">
+                    <StackPanel x:Name="CalcTabsStack" Orientation="Horizontal" Spacing="4">
+                        <Button Classes="gis-tool-btn active" Tag="finance" Content="Insolvenz &amp; Unterhalt" Click="OnTabClick" />
+                        <Button Classes="gis-tool-btn" Tag="hose" Content="Schlauch &amp; Druck" Click="OnTabClick" />
+                        <Button Classes="gis-tool-btn" Tag="modules" Content="Modulslots" Click="OnTabClick" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ============================================================ -->
+            <!-- TAB 1: INSOLVENZ & TAGESUNTERHALT                            -->
+            <!-- ============================================================ -->
+            <Grid x:Name="FinanceTabPanel" ColumnDefinitions="1.15*,16,1*">
+
+                <!-- Eingaben links -->
+                <Border Grid.Column="0" Classes="kc-panel" Padding="20">
+                    <StackPanel Spacing="18">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="FINANZ-PARAMETER"
+                                       FontSize="10.5"
+                                       FontWeight="SemiBold"
+                                       LetterSpacing="0.9"
+                                       Foreground="{DynamicResource KcTextMuted}"
+                                       VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Classes="gis-action-btn"
+                                    Content="Zurücksetzen"
+                                    Click="OnResetFinanceClick" />
+                        </Grid>
+
+                        <!-- Kontostand -->
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,140">
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="Aktueller Kontostand" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                    <TextBlock Text="Insolvenzgrenze liegt bei -50.000 €" FontSize="11"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                </StackPanel>
+                                <TextBox x:Name="BalanceBox"
+                                         Grid.Column="1"
+                                         Classes="kc-input"
+                                         HorizontalContentAlignment="Right"
+                                         FontFamily="{StaticResource KcFontMono}"
+                                         Text="92.500"
+                                         LostFocus="OnFinanceTextLostFocus"
+                                         KeyDown="OnFinanceTextKeyDown" />
+                            </Grid>
+                            <Slider x:Name="BalanceSlider"
+                                    Classes="kc-slider"
+                                    Minimum="-50000"
+                                    Maximum="500000"
+                                    TickFrequency="500"
+                                    IsSnapToTickEnabled="True"
+                                    Value="92500"
+                                    ValueChanged="OnFinanceSliderChanged" />
+                        </StackPanel>
+
+                        <!-- Tagesunterhalt -->
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,140">
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="Tagesunterhalt (Fixkosten)" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                    <TextBlock Text="Wachen, Kliniken &amp; Fuhrpark pro Tag" FontSize="11"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                </StackPanel>
+                                <TextBox x:Name="UpkeepBox"
+                                         Grid.Column="1"
+                                         Classes="kc-input"
+                                         HorizontalContentAlignment="Right"
+                                         FontFamily="{StaticResource KcFontMono}"
+                                         Text="17.500"
+                                         LostFocus="OnFinanceTextLostFocus"
+                                         KeyDown="OnFinanceTextKeyDown" />
+                            </Grid>
+                            <Slider x:Name="UpkeepSlider"
+                                    Classes="kc-slider"
+                                    Minimum="0"
+                                    Maximum="100000"
+                                    TickFrequency="250"
+                                    IsSnapToTickEnabled="True"
+                                    Value="17500"
+                                    ValueChanged="OnFinanceSliderChanged" />
+                        </StackPanel>
+
+                        <!-- Kreditrate -->
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,140">
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="Tages-Kreditrate" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                    <TextBlock Text="Läuft auch im Ruhemodus weiter" FontSize="11"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                </StackPanel>
+                                <TextBox x:Name="LoanBox"
+                                         Grid.Column="1"
+                                         Classes="kc-input"
+                                         HorizontalContentAlignment="Right"
+                                         FontFamily="{StaticResource KcFontMono}"
+                                         Text="0"
+                                         LostFocus="OnFinanceTextLostFocus"
+                                         KeyDown="OnFinanceTextKeyDown" />
+                            </Grid>
+                            <Slider x:Name="LoanSlider"
+                                    Classes="kc-slider"
+                                    Minimum="0"
+                                    Maximum="50000"
+                                    TickFrequency="250"
+                                    IsSnapToTickEnabled="True"
+                                    Value="0"
+                                    ValueChanged="OnFinanceSliderChanged" />
+                        </StackPanel>
+
+                        <!-- Org-Bonus & Ruhemodus -->
+                        <Grid ColumnDefinitions="*,14,*">
+                            <StackPanel Grid.Column="0" Spacing="6">
+                                <TextBlock Text="ORG-BONUS" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.9"
+                                           Foreground="{DynamicResource KcTextMuted}" />
+                                <UniformGrid x:Name="OrgBonusGrid" Columns="3" Rows="1">
+                                    <Button Classes="gis-pill active" Tag="0" Content="0 %" Click="OnOrgBonusClick" Margin="0,0,3,0" />
+                                    <Button Classes="gis-pill" Tag="15" Content="15 %" Click="OnOrgBonusClick" Margin="1.5,0" />
+                                    <Button Classes="gis-pill" Tag="30" Content="30 %" Click="OnOrgBonusClick" Margin="3,0,0,0" />
+                                </UniformGrid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Spacing="6" VerticalAlignment="Center">
+                                <TextBlock Text="RUHEMODUS" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.9"
+                                           Foreground="{DynamicResource KcTextMuted}" />
+                                <CheckBox x:Name="RestModeCheck"
+                                          Content="3-Tage-Ruhemodus aktiv"
+                                          FontSize="12.5"
+                                          IsCheckedChanged="OnRestModeChanged" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Unterhalts-Presets zum Hinzurechnen -->
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="SCHNELL-SIMULATION (+ TAGESUNTERHALT ADDIEREN)"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       LetterSpacing="0.9"
+                                       Foreground="{DynamicResource KcTextMuted}" />
+                            <UniformGrid x:Name="UpkeepPresetsGrid" Columns="2" Rows="2" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Auswertung rechts -->
+                <Border Grid.Column="2" Classes="kc-panel" Padding="20">
+                    <StackPanel Spacing="16">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="INSOLVENZ-ANALYSE"
+                                       FontSize="10.5"
+                                       FontWeight="SemiBold"
+                                       LetterSpacing="0.9"
+                                       Foreground="{DynamicResource KcTextMuted}"
+                                       VerticalAlignment="Center" />
+                            <Border x:Name="FinanceStatusBadge"
+                                    Grid.Column="1"
+                                    Classes="gis-status-badge ok"
+                                    BorderThickness="1"
+                                    CornerRadius="999"
+                                    Padding="10,3">
+                                <TextBlock x:Name="FinanceStatusText"
+                                           Classes="gis-status-text ok"
+                                           Text="Solvent"
+                                           FontSize="11"
+                                           FontWeight="SemiBold" />
+                            </Border>
+                        </Grid>
+
+                        <!-- Hauptkennzahl: Tage bis Insolvenz -->
+                        <Border Classes="calc-kpi" Padding="18,16">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="REICHWEITE OHNE NEUE EINNAHMEN"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           LetterSpacing="0.8"
+                                           Foreground="{DynamicResource KcTextMuted}" />
+                                <TextBlock x:Name="DaysToInsolvencyText"
+                                           Classes="mono gis-status-text ok"
+                                           Text="8 Tage"
+                                           FontSize="32"
+                                           FontWeight="Bold" />
+                                <TextBlock x:Name="FinanceSummaryHint"
+                                           Text="Abstand bis zur -50.000-€-Grenze bei gleichbleibenden Fixkosten."
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource KcTextSecondary}"
+                                           TextWrapping="Wrap" />
+
+                                <!-- Visueller Puffer-Balken -->
+                                <Border Height="7"
+                                        Margin="0,6,0,0"
+                                        CornerRadius="999"
+                                        Background="{DynamicResource KcSurfaceSegmented}"
+                                        ClipToBounds="True">
+                                    <Grid x:Name="FinanceTrackGrid" ColumnDefinitions="70*,30*">
+                                        <Border x:Name="FinanceFillBar"
+                                                Grid.Column="0"
+                                                Classes="gis-progress-fill ok"
+                                                CornerRadius="999" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 4 DIN-5008 Detail-KPIs -->
+                        <UniformGrid Columns="2" Rows="2">
+                            <Border Classes="calc-kpi" Margin="0,0,5,5">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="DISPO-PUFFER" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                    <TextBlock x:Name="DispoBufferText" Classes="mono" Text="142.500 €"
+                                               FontSize="16" FontWeight="Bold" Foreground="{DynamicResource KcTextPrimary}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="calc-kpi" Margin="5,0,0,5">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="EFFEKTIVE TAGESKOSTEN" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                    <TextBlock x:Name="EffectiveCostText" Classes="mono" Text="17.500 €"
+                                               FontSize="16" FontWeight="Bold" Foreground="{DynamicResource KcTextPrimary}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="calc-kpi" Margin="0,5,5,0">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="NETTO-TAGESBILANZ" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                    <TextBlock x:Name="NetDailyText" Classes="mono" Text="-17.500 €"
+                                               FontSize="16" FontWeight="Bold" Foreground="{DynamicResource KcTextPrimary}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="calc-kpi" Margin="5,5,0,0">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="ORG-ENTLASTUNG" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                    <TextBlock x:Name="BonusReliefText" Classes="mono" Text="0 €"
+                                               FontSize="16" FontWeight="Bold" Foreground="{DynamicResource KcAccentBlueLight}" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Border Background="{DynamicResource KcSurfaceSegmented}"
+                                BorderBrush="{DynamicResource KcBorderSubtle}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="12,10">
+                            <TextBlock Text="Hinweis: Bei aktivem 3-Tage-Ruhemodus pausiert der reguläre Tagesunterhalt (0 €), laufende Kreditraten werden jedoch weiterhin abgebucht."
+                                       FontSize="11.5"
+                                       Foreground="{DynamicResource KcTextSecondary}"
+                                       TextWrapping="Wrap" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ============================================================ -->
+            <!-- TAB 2: SCHLAUCH & DRUCKVERLUST                               -->
+            <!-- ============================================================ -->
+            <Grid x:Name="HoseTabPanel" IsVisible="False" ColumnDefinitions="1.15*,16,1*">
+
+                <!-- Eingaben links -->
+                <Border Grid.Column="0" Classes="kc-panel" Padding="20">
+                    <StackPanel Spacing="18">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="FÖRDERSTRECKEN-PARAMETER"
+                                       FontSize="10.5"
+                                       FontWeight="SemiBold"
+                                       LetterSpacing="0.9"
+                                       Foreground="{DynamicResource KcTextMuted}"
+                                       VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Classes="gis-action-btn"
+                                    Content="Zurücksetzen"
+                                    Click="OnResetHoseClick" />
+                        </Grid>
+
+                        <!-- Leitungsart -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="LEITUNGSFÜHRUNG" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.9"
+                                       Foreground="{DynamicResource KcTextMuted}" />
+                            <UniformGrid x:Name="LineModeGrid" Columns="2" Rows="1">
+                                <Button Classes="gis-pill active" Tag="double" Content="Doppelleitung (½ Länge)" Click="OnLineModeClick" Margin="0,0,4,0" />
+                                <Button Classes="gis-pill" Tag="single" Content="Einzelleitung (1:1)" Click="OnLineModeClick" Margin="4,0,0,0" />
+                            </UniformGrid>
+                        </StackPanel>
+
+                        <!-- Gesamtschlauchlänge -->
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,130">
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="Gesamte B-Schlauchlänge" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                    <TextBlock Text="Summe aller verfügbaren B-Schläuche am Einsatzort" FontSize="11"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                </StackPanel>
+                                <TextBox x:Name="HoseLengthBox"
+                                         Grid.Column="1"
+                                         Classes="kc-input"
+                                         HorizontalContentAlignment="Right"
+                                         FontFamily="{StaticResource KcFontMono}"
+                                         Text="550"
+                                         LostFocus="OnHoseTextLostFocus"
+                                         KeyDown="OnHoseTextKeyDown" />
+                            </Grid>
+                            <Slider x:Name="HoseLengthSlider"
+                                    Classes="kc-slider"
+                                    Minimum="0"
+                                    Maximum="2000"
+                                    TickFrequency="10"
+                                    IsSnapToTickEnabled="True"
+                                    Value="550"
+                                    ValueChanged="OnHoseSliderChanged" />
+                        </StackPanel>
+
+                        <!-- Förderstrom -->
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,130">
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="Förderstrom (L/min)" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                    <TextBlock Text="Bestimmt den Reibungsverlust pro 100 m" FontSize="11"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                </StackPanel>
+                                <TextBox x:Name="FlowRateBox"
+                                         Grid.Column="1"
+                                         Classes="kc-input"
+                                         HorizontalContentAlignment="Right"
+                                         FontFamily="{StaticResource KcFontMono}"
+                                         Text="200"
+                                         LostFocus="OnHoseTextLostFocus"
+                                         KeyDown="OnHoseTextKeyDown" />
+                            </Grid>
+                            <Slider x:Name="FlowRateSlider"
+                                    Classes="kc-slider"
+                                    Minimum="100"
+                                    Maximum="2400"
+                                    TickFrequency="50"
+                                    IsSnapToTickEnabled="True"
+                                    Value="200"
+                                    ValueChanged="OnHoseSliderChanged" />
+                        </StackPanel>
+
+                        <!-- Pumpen-Ausgangsdruck -->
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,130">
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="Ausgangsdruck Pumpe (bar)" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource KcTextPrimary}" />
+                                    <TextBlock Text="Mindestens 2,0 bar Restdruck empfohlen" FontSize="11"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                </StackPanel>
+                                <TextBox x:Name="PumpPressureBox"
+                                         Grid.Column="1"
+                                         Classes="kc-input"
+                                         HorizontalContentAlignment="Right"
+                                         FontFamily="{StaticResource KcFontMono}"
+                                         Text="8"
+                                         LostFocus="OnHoseTextLostFocus"
+                                         KeyDown="OnHoseTextKeyDown" />
+                            </Grid>
+                            <Slider x:Name="PumpPressureSlider"
+                                    Classes="kc-slider"
+                                    Minimum="4"
+                                    Maximum="12"
+                                    TickFrequency="0.5"
+                                    IsSnapToTickEnabled="True"
+                                    Value="8"
+                                    ValueChanged="OnHoseSliderChanged" />
+                        </StackPanel>
+
+                        <!-- Fahrzeug-Presets -->
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="FAHRZEUG-SCHNELLWAHL" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.9"
+                                       Foreground="{DynamicResource KcTextMuted}" />
+                            <UniformGrid Columns="4" Rows="1">
+                                <Button Classes="gis-action-btn" Tag="280" Content="HLF 20 (280 m)" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,4,0" Click="OnHosePresetClick" />
+                                <Button Classes="gis-action-btn" Tag="270" Content="LF 20 (270 m)" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="2,0" Click="OnHosePresetClick" />
+                                <Button Classes="gis-action-btn" Tag="550" Content="Zug (550 m)" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="2,0" Click="OnHosePresetClick" />
+                                <Button Classes="gis-action-btn" Tag="2000" Content="SW 2000" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="4,0,0,0" Click="OnHosePresetClick" />
+                            </UniformGrid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Auswertung rechts -->
+                <Border Grid.Column="2" Classes="kc-panel" Padding="20">
+                    <StackPanel Spacing="16">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="WASSERFÖRDERUNG"
+                                       FontSize="10.5"
+                                       FontWeight="SemiBold"
+                                       LetterSpacing="0.9"
+                                       Foreground="{DynamicResource KcTextMuted}"
+                                       VerticalAlignment="Center" />
+                            <Border x:Name="HoseStatusBadge"
+                                    Grid.Column="1"
+                                    Classes="gis-status-badge ok"
+                                    BorderThickness="1"
+                                    CornerRadius="999"
+                                    Padding="10,3">
+                                <TextBlock x:Name="HoseStatusText"
+                                           Classes="gis-status-text ok"
+                                           Text="Förderung stabil"
+                                           FontSize="11"
+                                           FontWeight="SemiBold" />
+                            </Border>
+                        </Grid>
+
+                        <Border Classes="calc-kpi" Padding="18,16">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="EFFEKTIVE REICHWEITE"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           LetterSpacing="0.8"
+                                           Foreground="{DynamicResource KcTextMuted}" />
+                                <TextBlock x:Name="HoseRadiusText"
+                                           Classes="mono"
+                                           Text="275 m"
+                                           FontSize="32"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource KcTextPrimary}" />
+                                <TextBlock x:Name="HoseSummaryHint"
+                                           Text="Bei Doppelleitung halbiert sich die maximale Förderstrecke."
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource KcTextSecondary}"
+                                           TextWrapping="Wrap" />
+
+                                <Border Height="7"
+                                        Margin="0,6,0,0"
+                                        CornerRadius="999"
+                                        Background="{DynamicResource KcSurfaceSegmented}"
+                                        ClipToBounds="True">
+                                    <Grid x:Name="HoseTrackGrid" ColumnDefinitions="85*,15*">
+                                        <Border x:Name="HoseFillBar"
+                                                Grid.Column="0"
+                                                Classes="gis-progress-fill ok"
+                                                CornerRadius="999" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <UniformGrid Columns="2" Rows="2">
+                            <Border Classes="calc-kpi" Margin="0,0,5,5">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="B-SCHLÄUCHE (20 M)" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                    <TextBlock x:Name="HoseCountText" Classes="mono" Text="28 Stück"
+                                               FontSize="16" FontWeight="Bold" Foreground="{DynamicResource KcTextPrimary}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="calc-kpi" Margin="5,0,0,5">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="DRUCKVERLUST" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                    <TextBlock x:Name="PressureLossText" Classes="mono" Text="0,8 bar"
+                                               FontSize="16" FontWeight="Bold" Foreground="{DynamicResource KcTextPrimary}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="calc-kpi" Margin="0,5,5,0">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="RESTDRUCK" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                    <TextBlock x:Name="RemainingPressureText" Classes="mono gis-status-text ok" Text="7,2 bar"
+                                               FontSize="16" FontWeight="Bold" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="calc-kpi" Margin="5,5,0,0">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="VERSTÄRKERPUMPE" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.8"
+                                               Foreground="{DynamicResource KcTextMuted}" />
+                                    <TextBlock x:Name="BoosterText" Classes="mono gis-status-text ok" Text="Nicht nötig"
+                                               FontSize="16" FontWeight="Bold" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ============================================================ -->
+            <!-- TAB 3: MODULSLOTS-AUDIT                                      -->
+            <!-- ============================================================ -->
+            <StackPanel x:Name="ModulesTabPanel" IsVisible="False" Spacing="14">
+
+                <!-- Filter & Konflikt-Übersicht -->
+                <Border Classes="kc-panel" Padding="14,12">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                        <StackPanel x:Name="ModulesOrgFilterStack"
+                                    Grid.Column="0"
+                                    Orientation="Horizontal"
+                                    Spacing="5">
+                            <Button Classes="gis-pill active" Width="64" Tag="ALLE" Content="Alle" Click="OnModulesOrgFilterClick" />
+                            <Button Classes="gis-pill" Width="56" Tag="FW" Content="FW" Click="OnModulesOrgFilterClick" />
+                            <Button Classes="gis-pill" Width="56" Tag="RD" Content="RD" Click="OnModulesOrgFilterClick" />
+                            <Button Classes="gis-pill" Width="56" Tag="POL" Content="POL" Click="OnModulesOrgFilterClick" />
+                        </StackPanel>
+
+                        <Border x:Name="ModulesConflictBadge"
+                                Grid.Column="2"
+                                Classes="gis-status-badge danger"
+                                BorderThickness="1"
+                                CornerRadius="999"
+                                Padding="10,4"
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="ModulesConflictText"
+                                       Classes="gis-status-text danger"
+                                       Text="1 Slot-Konflikt"
+                                       FontSize="11.5"
+                                       FontWeight="SemiBold" />
+                        </Border>
+
+                        <Button Grid.Column="3"
+                                Classes="gis-action-btn"
+                                Content="Standard-Bestückung"
+                                Click="OnResetModulesClick" />
+                    </Grid>
+                </Border>
+
+                <!-- Fahrzeug-Karten -->
+                <StackPanel x:Name="VehiclesListStack" Spacing="12" />
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

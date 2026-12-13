@@ -310,22 +310,29 @@ public partial class MainWindow : Window
         }
     }
 
-    private void ApplyModuleContent(string key)
+private void ApplyModuleContent(string key)
     {
+        OverviewView.IsVisible = false;
+        GisMapModuleView.IsVisible = false;
+        CalcModuleView.IsVisible = false;
+        ModuleView.IsVisible = false;
+
         if (string.Equals(key, "overview", StringComparison.OrdinalIgnoreCase))
         {
             OverviewView.IsVisible = true;
-            GisMapModuleView.IsVisible = false;
-            ModuleView.IsVisible = false;
             return;
         }
 
         if (string.Equals(key, "map", StringComparison.OrdinalIgnoreCase))
         {
-            OverviewView.IsVisible = false;
-            ModuleView.IsVisible = false;
             GisMapModuleView.IsVisible = true;
             GisMapModuleView.OnModuleActivated();
+            return;
+        }
+
+        if (string.Equals(key, "calc", StringComparison.OrdinalIgnoreCase))
+        {
+            CalcModuleView.IsVisible = true;
             return;
         }
 
@@ -341,11 +348,6 @@ public partial class MainWindow : Window
                 "Wachplaner",
                 "Stellplatz-, Ausbau- und Standortplanung für Feuerwehr, Rettungsdienst und Polizei.",
                 "Nächster Schritt für dieses Modul: Native Wach- und Stellplatz-Konfiguration mit lokalem Speicher."),
-            "calc" => (
-                "RECHNER · DIN 5008",
-                "Minitools & Rechner",
-                "Alle CADKit-Rechenwerkzeuge offline mit tabellarischen Monospace-Werten.",
-                "Nächster Schritt für dieses Modul: 1:1-Port aller Rechner-Tabs mit nativen Eingabefeldern und Slidern."),
             "notruf" => (
                 "EINSATZ · LEITSTELLE",
                 "Notrufabfrage",
@@ -363,13 +365,10 @@ public partial class MainWindow : Window
                 "Bereit.")
         };
 
-        ModuleBadgeText.Text = badge;
+ModuleBadgeText.Text = badge;
         ModuleHeadingText.Text = title;
         ModuleDescriptionText.Text = description;
         ModuleStatusText.Text = status;
-
-        OverviewView.IsVisible = false;
-        GisMapModuleView.IsVisible = false;
         ModuleView.IsVisible = true;
     }
 }
